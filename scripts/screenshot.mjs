@@ -49,6 +49,12 @@ try {
     await page.click('#confirm');
     await page.waitForSelector('#slip-section:not([hidden])');
     await page.locator('#slip').screenshot({ path: join(OUT, `slip-${name}.png`) });
+    if (name === '1440') {
+      // What the printer gets: only the slip, no app chrome.
+      await page.emulateMedia({ media: 'print' });
+      await page.screenshot({ path: join(OUT, 'print-preview.png'), fullPage: true });
+      await page.emulateMedia({ media: 'screen' });
+    }
     await page.close();
     console.log(`saved ${name}px screenshots`);
   }

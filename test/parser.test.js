@@ -203,6 +203,55 @@ describe('corrections touch one field only', () => {
   });
 });
 
+describe('speech arrives in chunks (pauses)', () => {
+  const opts = { today: TODAY };
+  test('"account number" then a pause, then the digits', () => {
+    const first = parse('pachas hazaar jama karna hai account number', {}, opts);
+    assert.equal(first.pending, 'account');
+    const second = parse('1234567890', first.fields, { ...opts, mode: first.pending });
+    assert.equal(second.fields.account.value, '1234567890');
+    assert.equal(second.fields.amount.value, 50000);
+  });
+  test('the same with digits spoken one by one', () => {
+    const first = parse('pachas hazaar jama karna hai account number', {}, opts);
+    const second = parse('1 2 3 4 5 6 7 8 9 0', first.fields, { ...opts, mode: first.pending });
+    assert.equal(second.fields.account.value, '1234567890');
+  });
+  test('"naam" then a pause, then the name', () => {
+    const first = parse('mera naam', {}, opts);
+    const second = parse('Kamla Devi', first.fields, { ...opts, mode: first.pending });
+    assert.equal(second.fields.name.value, 'Kamla Devi');
+  });
+  test('a bare 10 digit string with no cue is never taken as the amount', () => {
+    const prev = p('pachas hazaar jama');
+    assert.equal(p('1234567890', prev).amount.value, 50000);
+  });
+  test('a complete sentence leaves nothing pending', () => {
+    assert.equal(parse('naam Ramesh Kumar', {}, opts).pending, null);
+  });
+});
+
+describe('names and codes that look like other things', () => {
+  test('surname Das is not the number ten', () => {
+    const f = p('naam Ramesh Das');
+    assert.equal(f.name.value, 'Ramesh Das');
+    assert.equal(f.amount, undefined);
+  });
+  test('Das before an amount still ends cleanly', () => {
+    const f = p('naam Ramesh Das pachas hazaar jama');
+    assert.equal(f.name.value, 'Ramesh Das');
+    assert.equal(f.amount.value, 50000);
+  });
+  test('Meera is a name, not the filler "mera"', () => {
+    assert.equal(p('naam Meera Devi').name.value, 'Meera Devi');
+  });
+  test('IFSC said in two parts', () => {
+    const f = p('ifsc ABCD 0123456');
+    assert.equal(f.ifsc.value, 'ABCD0123456');
+    assert.equal(f.amount, undefined);
+  });
+});
+
 describe('helpers', () => {
   test('amount in words, English', () => {
     assert.equal(amountInWords(150000), 'One Lakh Fifty Thousand Rupees Only');

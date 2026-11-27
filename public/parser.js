@@ -121,6 +121,11 @@ function buildMap(entries) {
   for (const [word, val] of entries) m.set(key(word), val);
   return m;
 }
+// Fillers must match exactly: "meera" is a name, not the filler "mera".
+const exactKey = (t) => (isDeva(t) ? devKey(t) : t.toLowerCase());
+function exactSet(words) {
+  return new Set(words.map(exactKey));
+}
 function setOf(words) {
   return new Set(words.map(key));
 }
@@ -138,8 +143,8 @@ const REPEAT_MAP = buildMap(Object.entries(REPEAT));
 const DIGIT_MAP = new Map(Object.entries(DIGIT_WORDS));
 const KW = Object.fromEntries(Object.entries(KEYWORDS).map(([f, w]) => [f, setOf(w)]));
 const S = {
-  deposit: setOf(DEPOSIT), withdraw: setOf(WITHDRAW), rupee: setOf(RUPEE), filler: setOf(FILLER),
-  stop: setOf(STOP), correction: setOf(CORRECTION), today: setOf(TODAY),
+  deposit: setOf(DEPOSIT), withdraw: setOf(WITHDRAW), rupee: setOf(RUPEE), filler: exactSet(FILLER),
+  stop: exactSet(STOP), correction: setOf(CORRECTION), today: setOf(TODAY),
 };
 const MONTH_MAP = buildMap(MONTHS.flatMap((names, i) => names.map((n) => [n, i + 1])));
 // Romanised words that are easy to mishear for each other (saat 7 / saath 60).
@@ -184,6 +189,8 @@ function fieldKeyword(tok) {
   return null;
 }
 const has = (set, tok) => set.has(key(tok));
+const isFiller = (tok) => S.filler.has(exactKey(tok));
+const isStop = (tok) => S.stop.has(exactKey(tok));
 const isDigits = (tok) => /^\d+(\.\d+)?$/.test(tok);
 const isMultiplier = (tok) => MULT_MAP.has(key(tok));
 const isNumberish = (tok) =>
@@ -272,7 +279,7 @@ function parseDigitsAt(tokens, i) {
       repeat = 1;
       continue;
     }
-    if (!out && has(S.filler, t)) continue;
+    if (!out && isFiller(t)) continue;
     break;
   }
   return { digits: out, end: j };
@@ -284,8 +291,8 @@ function parseIfscAt(tokens, i) {
   let j = i;
   for (; j < tokens.length && out.length < 11; j++) {
     const t = tokens[j];
-    if (!out && has(S.filler, t)) continue;
-    if (/^[a-z0-9]+$/.test(t) && (t.length === 1 || /\d/.test(t) || t.length === 11)) { out += t.toUpperCase(); continue; }
+    if (!out && isFiller(t)) continue;
+    if (/^[a-z0-9]+$/.test(t) && (t.length === 1 || /\d/.test(t) || t.length === 11 || (!out && t.length === 4))) { out += t.toUpperCase(); continue; }
     if (DEVA_LETTERS[t]) { out += DEVA_LETTERS[t]; continue; }
     const d = digitOf(t);
     if (d !== null && t.length > 1) { out += String(d); continue; }
@@ -305,9 +312,14 @@ function parseNameAt(tokens, i) {
   let j = i;
   for (; j < tokens.length; j++) {
     const t = tokens[j];
-    if (!words.length && has(S.filler, t)) continue;
-    if (fieldKeyword(t) || isNumberish(t) || isIntent(t) || has(S.rupee, t) || has(S.stop, t) || has(S.correction, t)) break;
-    if (has(S.filler, t)) break;
+    if (!words.length && isFiller(t)) continue;
+    const next = tokens[j + 1];
+    // A number word ends the name only when it starts an amount ("pachas hazaar"), so "Ramesh Das" stays a name.
+    const joins = smallNumber(t) !== null && (parseAmountAt(tokens, j)?.end > j + 1 || (next && isAmountCue(next)));
+    const numberStart = isDigits(t) || isMultiplier(t) || FRAC_NUM_MAP.has(key(t)) || FRAC_MOD_MAP.has(key(t)) ||
+      joins || (smallNumber(t) !== null && !words.length && !next);
+    if (fieldKeyword(t) || numberStart || isIntent(t) || has(S.rupee, t) || isStop(t) || has(S.correction, t)) break;
+    if (isFiller(t)) break;
     words.push(t);
   }
   return { name: titleCase(words.join(' ')), words: words.length, end: j };
@@ -328,7 +340,7 @@ function todayStr(today) {
 function parseDateAt(tokens, i, today) {
   const year = (today || new Date()).getFullYear();
   let j = i;
-  while (j < tokens.length && has(S.filler, tokens[j])) j++;
+  while (j < tokens.length && isFiller(tokens[j])) j++;
   if (j < tokens.length && has(S.today, tokens[j])) return { date: todayStr(today), end: j + 1 };
   const dayTok = tokens[j];
   const day = dayTok && (isDigits(dayTok) ? parseInt(dayTok, 10) : smallNumber(dayTok));
@@ -377,6 +389,8 @@ function scan(tokens, opts = {}) {
     if (kw) { mode = kw; i++; continue; }
     if (has(S.deposit, t)) found.type = field('deposit', 0.95);
     if (has(S.withdraw, t)) found.type = field('withdraw', 0.95);
+    // Keyword with nothing after it but fillers ("account number"): leave it pending for the next chunk.
+    if (mode && tokens.slice(i).every(isFiller)) break;
     if (has(S.today, t) && mode !== 'name') { found.date = field(todayStr(opts.today), 1); i++; continue; }
 
     if (mode === 'account' || mode === 'mobile') {
@@ -421,7 +435,7 @@ function scan(tokens, opts = {}) {
   }
 
   // Pick the amount: a cued one wins (last said wins), else a lone sizeable number.
-  const usable = amounts.filter((a) => a.cued || a.hasMult || a.value >= 10);
+  const usable = amounts.filter((a) => a.cued || a.hasMult || (a.value >= 10 && a.value < 1e8));
   const cued = usable.filter((a) => a.cued);
   const pick = cued.length ? cued[cued.length - 1] : usable.length === 1 ? usable[0] : null;
   if (pick && pick.value > 0) {
@@ -430,6 +444,7 @@ function scan(tokens, opts = {}) {
     if (pick.value > 1e7) conf = Math.min(conf, 0.5);
     found.amount = field(pick.value, conf, pick.ambiguous ? { note: 'saat/saath' } : {});
   }
+  if (mode && !opts.noPending) found._pending = mode;
   return found;
 }
 
@@ -438,8 +453,8 @@ function scan(tokens, opts = {}) {
  * Corrections ("amount galat hai, saath hazaar") only touch the named field.
  * @param {string} text  what the user said
  * @param {object} prev  previous state, field -> { value, confidence }
- * @param {object} opts  { today: Date }
- * @returns {{ fields: object, changed: string[], correction: string|null }}
+ * @param {object} opts  { today: Date, mode: field left pending by the previous chunk }
+ * @returns {{ fields: object, changed: string[], correction: string|null, pending: string|null }}
  */
 export function parse(text, prev = {}, opts = {}) {
   let raw = String(text || '');
@@ -465,7 +480,7 @@ export function parse(text, prev = {}, opts = {}) {
       let rest = tokens.slice(ci + 1);
       const kwPos = rest.findIndex((t) => fieldKeyword(t) === named);
       if (kwPos >= 0 && kwPos < 2) rest = rest.slice(kwPos + 1);
-      const scanned = scan(rest, { mode: named, today: opts.today });
+      const scanned = scan(rest, { mode: named, today: opts.today, noPending: true });
       found = scanned[named] ? { [named]: scanned[named] } : {};
       if (named === 'amount' && !found.amount) {
         const nIdx = rest.findIndex(isNumberish);
@@ -476,15 +491,18 @@ export function parse(text, prev = {}, opts = {}) {
       found = {};
     }
   } else {
-    found = { ...extra, ...scan(tokens, { today: opts.today }) };
+    found = { ...extra, ...scan(tokens, { today: opts.today, mode: opts.mode }) };
   }
+  // A sentence that ends on "account number" (speaker paused) hands that field to the next chunk.
+  const pending = found._pending || null;
+  delete found._pending;
   const fields = { ...prev };
   const changed = [];
   for (const [f, v] of Object.entries(found)) {
     fields[f] = v;
     changed.push(f);
   }
-  return { fields, changed, correction };
+  return { fields, changed, correction, pending };
 }
 
 // ---------- yes / no for voice confirmation ----------

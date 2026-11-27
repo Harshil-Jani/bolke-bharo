@@ -52,6 +52,7 @@ LAN IP (plain http), Chrome blocks the mic; typing still works.
    romanised Hindi, which speech engines confuse.
 5. **Fix one field by voice**: "amount galat hai, saath hazaar" or "naam galat hai, Suresh Kumar"
    changes only that field. You can also type into any box.
+   If you pause after "account number", the next thing you say goes into that field.
 6. **Read back and confirm**: the app reads the slip aloud with `speechSynthesis` in the chosen
    language (account and mobile numbers digit by digit), then listens for haan / nahi.
 7. **Printable slip**: a generic slip with the account number in boxes, amount in figures and
@@ -66,7 +67,7 @@ browsers without speech input, for denied mic permission, and for demos in a noi
 | Dependency | Cost today | If it gets costly or stops working |
 |---|---|---|
 | Chrome's Web Speech API for speech to text | Free, no key | It runs on Google's servers, not on the device, so audio leaves the browser. If Google limits it or the network fails, the app shows a clear message and the typing box keeps working. The parser does not care where the text came from, so a self-hosted engine (for example Whisper or an Indic model such as IndicConformer) can be dropped in behind the same `applyText()` call. |
-| Browser `speechSynthesis` for read-back | Free, on-device voices | If a Hindi voice is missing, the browser falls back to its default voice. The slip still shows everything on screen. |
+| Browser `speechSynthesis` for read-back | Free, uses the voices the browser offers (some Chrome voices are network voices) | If a Hindi voice is missing, the browser falls back to its default voice. The slip still shows everything on screen. |
 | Optional LLM fallback (`OPENAI_API_KEY`) | Paid per call, only if you set a key | Off by default. Without a key the UI shows "AI help: key not set (local parser in use)". If the key is set but the API fails or times out (15 s), the app says so and keeps the local result. Any OpenAI-compatible endpoint works via `OPENAI_BASE_URL`. |
 | Google Fonts (Roboto, Noto Sans Devanagari) | Free | Offline, the browser falls back to system fonts. |
 
@@ -102,6 +103,7 @@ scripts/screenshot.mjs  headless screenshots (needs `npm install` for Playwright
 | Start | [main-390](docs/screenshots/main-390.png) | [main-1440](docs/screenshots/main-1440.png) |
 | After speaking and one correction | [filled-390](docs/screenshots/filled-390.png) | [filled-1440](docs/screenshots/filled-1440.png) |
 | Printable slip | [slip-390](docs/screenshots/slip-390.png) | [slip-1440](docs/screenshots/slip-1440.png) |
+| Print view (what the printer gets) | | [print-preview](docs/screenshots/print-preview.png) |
 
 The "after speaking" shots were made by typing the sentence into the text box, which runs the
 same parser as the microphone. Headless browsers cannot use a real mic.

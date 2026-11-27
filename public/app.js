@@ -28,6 +28,7 @@ const state = {
   lang: 'hi',
   fields: freshFields(),
   lastText: '',
+  pending: null,
   listening: false,
   confirmMode: false,
   llm: false,
@@ -128,10 +129,13 @@ function applyText(text) {
   const clean = text.trim();
   if (!clean) return;
   state.lastText = clean;
-  const r = parse(clean, state.fields);
+  const r = parse(clean, state.fields, { mode: state.pending });
   state.fields = r.fields;
+  state.pending = r.pending;
   render(state.fields, r.changed);
-  if (r.changed.length) {
+  if (r.pending && !r.changed.length) {
+    setStatus(`Boliye / Go on: ${LABEL[r.pending]}...`);
+  } else if (r.changed.length) {
     const names = r.changed.map((c) => LABEL[c]).join(', ');
     setStatus(r.correction ? `Theek kiya / Corrected: ${names}.` : `Bhar diya / Filled: ${names}.`);
   } else {
@@ -172,7 +176,8 @@ function startListening({ confirm = false } = {}) {
   if (!SR) return;
   stopListening();
   state.confirmMode = confirm;
-  rec = new SR();
+  const mine = new SR();
+  rec = mine;
   rec.lang = recLang();
   rec.interimResults = true;
   rec.continuous = !confirm;
@@ -189,7 +194,7 @@ function startListening({ confirm = false } = {}) {
       } else interim += t;
     }
     showTranscript(finals, interim);
-    if (interim && !state.confirmMode) render(parse(interim, state.fields).fields);
+    if (interim && !state.confirmMode) render(parse(interim, state.fields, { mode: state.pending }).fields);
   };
   rec.onerror = (e) => {
     const msg = {
@@ -202,7 +207,8 @@ function startListening({ confirm = false } = {}) {
     }[e.error];
     if (msg) setStatus(msg, 'error');
   };
-  rec.onend = () => { setMic(false); rec = null; };
+  // Only the current recogniser may reset the mic; an old one ending after a language switch must not.
+  rec.onend = () => { if (rec === mine) { setMic(false); rec = null; } };
   try {
     rec.start();
     setMic(true);
@@ -277,10 +283,19 @@ function readBack() {
 }
 
 function handleYesNo(text) {
+  // "amount galat hai, saath hazaar" at the confirm prompt is a correction, not just a no.
+  if (parse(text, state.fields).correction) {
+    applyText(text);
+    readBack();
+    return;
+  }
   const ans = detectYesNo(text);
   if (ans === 'yes') confirmSlip();
-  else if (ans === 'no') setStatus('Kya galat hai? Boliye, jaise "amount galat hai, saath hazaar". / What is wrong? Say it like "amount is wrong, sixty thousand".', 'warn');
-  else applyText(text);
+  else if (ans === 'no') {
+    stopListening();
+    setTimeout(() => startListening(), 300);
+    setTimeout(() => setStatus('Kya galat hai? Boliye, jaise "amount galat hai, saath hazaar". / What is wrong? Say it like "amount galat hai, saath hazaar".', 'warn'), 350);
+  } else applyText(text);
 }
 
 function confirmSlip() {
@@ -425,6 +440,7 @@ function init() {
     if ('speechSynthesis' in window) speechSynthesis.cancel();
     state.fields = freshFields();
     state.lastText = '';
+    state.pending = null;
     $('#slip-section').hidden = true;
     showTranscript('Abhi kuch nahi suna. / Nothing yet.', '');
     render();
