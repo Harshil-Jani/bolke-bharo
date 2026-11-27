@@ -336,7 +336,8 @@ function renderSlip() {
     row('मोबाइल नंबर', 'Mobile number', v('mobile')),
     row('IFSC कोड', 'Branch IFSC', v('ifsc')));
   const slip = $('#slip');
-  slip.replaceChildren(
+  // replaceChildren() turns null into the text "null", so drop absent parts first.
+  slip.replaceChildren(...[
     el('div', { class: 'slip-head' },
       el('div', { class: 'slip-bank' },
         el('div', {}, 'Bank: ', el('span', { class: 'blank' })),
@@ -347,7 +348,8 @@ function renderSlip() {
     el('div', { class: 'signs' },
       el('div', {}, el('span', { lang: 'hi', text: s.who[0] }), ' / ', s.who[1]),
       el('div', {}, 'Cashier / कैशियर')),
-    el('p', { class: 'slip-note', text: 'Filled by voice with Bolke Bharo. Please check every detail before handing it at the counter. Not issued by any bank.' }));
+    el('p', { class: 'slip-note', text: 'Filled by voice with Bolke Bharo. Please check every detail before handing it at the counter. Not issued by any bank.' }),
+  ].filter(Boolean));
 }
 
 function denominations() {
@@ -371,8 +373,9 @@ async function checkAi() {
     state.llm = false;
   }
   pill.classList.toggle('on', state.llm);
-  pill.textContent = state.llm ? 'AI help: on' : 'AI help: key not set (local parser in use)';
+  pill.textContent = state.llm ? 'AI help: on' : 'Works offline. AI help is off (no key set).';
   btn.disabled = !state.llm;
+  btn.hidden = !state.llm;
   btn.title = state.llm ? 'Send the last sentence to the AI helper' : 'OPENAI_API_KEY is not set on the server';
 }
 

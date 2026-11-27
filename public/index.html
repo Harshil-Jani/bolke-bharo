@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bolke Bharo | बोलके भरो: bank slip, filled by voice</title>
   <meta name="description" content="Speak in Hindi, English or Hinglish and a bank deposit or withdrawal slip fills itself.">
-  <meta name="theme-color" content="#1d4ed8">
+  <meta name="theme-color" content="#0d5c56">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,35 +38,35 @@
 
     <div class="layout">
       <div class="col">
-        <fieldset class="card picker">
-          <legend class="step"><span class="step-no">1</span><span><span lang="hi">पर्ची चुनिए</span> <span class="en">Choose a slip</span></span></legend>
-          <div class="picker-options">
-            <label class="slip-option">
-              <input type="radio" name="slipType" value="deposit" checked>
-              <span class="slip-face">
-                <span class="slip-icon" aria-hidden="true">+</span>
-                <span><span class="opt-hi" lang="hi">पैसे जमा</span><span class="opt-en">Cash deposit</span></span>
-              </span>
-            </label>
-            <label class="slip-option">
-              <input type="radio" name="slipType" value="withdraw">
-              <span class="slip-face">
-                <span class="slip-icon" aria-hidden="true">&minus;</span>
-                <span><span class="opt-hi" lang="hi">पैसे निकालना</span><span class="opt-en">Cash withdrawal</span></span>
-              </span>
-            </label>
-          </div>
-        </fieldset>
-
         <section class="card speak" aria-labelledby="speak-title">
-          <h2 id="speak-title" class="step"><span class="step-no">2</span><span><span lang="hi">बोलिए</span> <span class="en">Speak</span></span></h2>
+          <h2 id="speak-title" class="step"><span class="step-no">1</span><span><span lang="hi">बोलिए</span> <span class="en">Speak</span></span></h2>
+          <fieldset class="picker">
+            <legend class="sr-only">Slip type / पर्ची</legend>
+            <div class="picker-options">
+              <label class="slip-option">
+                <input type="radio" name="slipType" value="deposit" checked>
+                <span class="slip-face">
+                  <svg class="slip-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0-4-4m4 4 4-4M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+                  <span><span class="opt-hi" lang="hi">पैसे जमा</span><span class="opt-en">Cash deposit</span></span>
+                </span>
+              </label>
+              <label class="slip-option">
+                <input type="radio" name="slipType" value="withdraw">
+                <span class="slip-face">
+                  <svg class="slip-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14V3m0 0L8 7m4-4 4 4M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+                  <span><span class="opt-hi" lang="hi">पैसे निकालना</span><span class="opt-en">Cash withdrawal</span></span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
           <div class="mic-wrap">
             <button type="button" id="mic" class="mic" aria-pressed="false" aria-describedby="mic-help">
-              <svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><path fill="currentColor" d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 1 0-7 0v6A3.5 3.5 0 0 0 12 15Zm6-3.5a1 1 0 1 0-2 0 4 4 0 0 1-8 0 1 1 0 1 0-2 0 6 6 0 0 0 5 5.91V20H8.5a1 1 0 1 0 0 2h7a1 1 0 1 0 0-2H13v-2.59a6 6 0 0 0 5-5.91Z"/></svg>
+              <span class="mic-key" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40"><path fill="currentColor" d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 1 0-7 0v6A3.5 3.5 0 0 0 12 15Zm6-3.5a1 1 0 1 0-2 0 4 4 0 0 1-8 0 1 1 0 1 0-2 0 6 6 0 0 0 5 5.91V20H8.5a1 1 0 1 0 0 2h7a1 1 0 1 0 0-2H13v-2.59a6 6 0 0 0 5-5.91Z"/></svg></span>
               <span id="mic-label" class="mic-label"><span lang="hi">दबाकर बोलिए</span><span class="en">Tap to speak</span></span>
+              <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
             </button>
             <p id="mic-help" class="hint">
-              Example: <q>pachas hazaar jama karna hai, account number 1 2 3 4 5 6 7 8 9 0, naam Ramesh Kumar</q>
+              <span class="hint-label">Aise boliye / Say it like this</span> <q>pachas hazaar jama karna hai, account number 1 2 3 4 5 6 7 8 9 0, naam Ramesh Kumar</q>
             </p>
           </div>
           <div class="transcript" aria-live="off">
@@ -77,12 +77,12 @@
           <form id="type-form" class="type-form">
             <label for="type-input"><span lang="hi">या यहाँ लिखिए</span> <span class="en">or type it here</span></label>
             <div class="type-row">
-              <input id="type-input" type="text" autocomplete="off" placeholder="dedh lakh nikalna hai, khata 9876543210">
+              <input id="type-input" type="text" autocomplete="off" placeholder="dedh lakh nikalna hai">
               <button type="submit" class="btn btn-secondary">Bharo / Fill</button>
             </div>
           </form>
           <div class="ai-row">
-            <span id="ai-status" class="pill">AI help: checking...</span>
+            <span id="ai-status" class="ai-status">AI help: checking...</span>
             <button type="button" id="ai-btn" class="btn btn-ghost" disabled>Try AI fill</button>
           </div>
         </section>
@@ -90,7 +90,7 @@
 
       <div class="col">
         <section class="card fields" aria-labelledby="fields-title">
-          <h2 id="fields-title" class="step"><span class="step-no">3</span><span><span lang="hi">जाँचिए</span> <span class="en">Check the details</span></span></h2>
+          <h2 id="fields-title" class="step"><span class="step-no">2</span><span><span lang="hi">जाँचिए</span> <span class="en">Check the details</span></span></h2>
           <p class="hint">Galti ho to boliye: <q>amount galat hai, saath hazaar</q>. Ya box mein khud likhiye.</p>
           <div id="field-list" class="field-list"></div>
           <div class="actions">
