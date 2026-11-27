@@ -68,7 +68,7 @@ browsers without speech input, for denied mic permission, and for demos in a noi
 |---|---|---|
 | Chrome's Web Speech API for speech to text | Free, no key | It runs on Google's servers, not on the device, so audio leaves the browser. If Google limits it or the network fails, the app shows a clear message and the typing box keeps working. The parser does not care where the text came from, so a self-hosted engine (for example Whisper or an Indic model such as IndicConformer) can be dropped in behind the same `applyText()` call. |
 | Browser `speechSynthesis` for read-back | Free, uses the voices the browser offers (some Chrome voices are network voices) | If a Hindi voice is missing, the browser falls back to its default voice. The slip still shows everything on screen. |
-| Optional LLM fallback (`OPENAI_API_KEY`) | Paid per call, only if you set a key | Off by default. Without a key the UI shows "AI help: key not set (local parser in use)". If the key is set but the API fails or times out (15 s), the app says so and keeps the local result. Any OpenAI-compatible endpoint works via `OPENAI_BASE_URL`. |
+| Optional LLM fallback (`OPENAI_API_KEY`) | Paid per call, only if you set a key | Off by default. Without a key the UI shows "Local parser in use. AI help is off (key not set)." and hides the AI button. If the key is set but the API fails or times out (15 s), the app says so and keeps the local result. Any OpenAI-compatible endpoint works via `OPENAI_BASE_URL`. |
 | Google Fonts (Roboto, Noto Sans Devanagari) | Free | Offline, the browser falls back to system fonts. |
 
 The core of the product, understanding what was said, is the local parser. It costs nothing to

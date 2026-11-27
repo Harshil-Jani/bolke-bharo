@@ -373,7 +373,7 @@ async function checkAi() {
     state.llm = false;
   }
   pill.classList.toggle('on', state.llm);
-  pill.textContent = state.llm ? 'AI help: on' : 'Works offline. AI help is off (no key set).';
+  pill.textContent = state.llm ? 'AI help: on' : 'Local parser in use. AI help is off (key not set).';
   btn.disabled = !state.llm;
   btn.hidden = !state.llm;
   btn.title = state.llm ? 'Send the last sentence to the AI helper' : 'OPENAI_API_KEY is not set on the server';

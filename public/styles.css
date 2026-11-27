@@ -9,7 +9,7 @@
   --ink: #1d1b16;
   --muted: #5a5348;
   --line: #e2d9c9;
-  --line-strong: #c9bea9;
+  --line-strong: #857c6b;
 
   --accent: #0d5c56;
   --accent-strong: #083f3b;
@@ -69,7 +69,7 @@ q { quotes: '"' '"'; }
   background: transparent; color: var(--muted); font-weight: 700; cursor: pointer;
 }
 .lang-btn:hover { color: var(--ink); }
-.lang-btn[aria-pressed='true'] { background: var(--surface); color: var(--accent); box-shadow: var(--shadow); }
+.lang-btn[aria-pressed='true'] { background: var(--accent); color: var(--on-accent); box-shadow: var(--shadow); }
 
 /* Page */
 main { max-width: 1200px; margin: 0 auto; padding: 32px var(--space) var(--space); }
@@ -105,7 +105,8 @@ main { max-width: 1200px; margin: 0 auto; padding: 32px var(--space) var(--space
   transition: background 0.2s var(--ease), color 0.2s var(--ease);
 }
 .slip-face:hover { color: var(--ink); }
-.slip-option input:checked + .slip-face { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+.slip-option input:checked + .slip-face { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 2px var(--accent), var(--shadow); }
+.slip-option input:checked + .slip-face .opt-hi { color: var(--accent-strong); }
 .slip-option input:focus-visible + .slip-face { outline: 3px solid var(--accent); outline-offset: 2px; }
 .slip-icon { flex: none; width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .slip-option input:checked + .slip-face .slip-icon { stroke: var(--accent); }
