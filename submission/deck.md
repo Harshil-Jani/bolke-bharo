@@ -1,117 +1,125 @@
 # Bolke Bharo (बोलके भरो) deck
 
 Scaler x Wispr Flow hackathon, Round 2. Harshil Jani.
-Track: Everyday access for all.
+Track: Healthcare access.
 
 ---
 
 ## Slide 1. Bolke Bharo
 
-**Speak, and your bank slip fills itself.**
+**Say what is wrong, in your own language. The doctor gets a clear card.**
 
-Say it in Hindi, English or Hinglish, the way you would say it to a person. The cash deposit or withdrawal slip fills in front of you, reads itself back for you to confirm, and prints for the branch counter.
+Bolke Bharo fills a paper form by speaking. At a hospital OPD the patient says who they are and what is wrong, in Hindi, English or Hinglish. The phone reads it back, asks out loud about anything it is not sure of, and the doctor gets an English card with the patient's own words printed beside it.
 
-Track: **Everyday access for all.** Filling a bank slip is a basic, everyday task, and the people it shuts out are shut out by language, reading and eyesight, not by what they do for a living.
+Track: **Healthcare access.** The person who struggles most at the OPD counter is the one who cannot read the form, and here they only ever speak and listen.
 
 ---
 
 ## Slide 2. The problem
 
-**A cash slip asks for a lot from someone who finds forms hard.**
+**At the OPD, the patient's own words get lost.**
 
-- The slip has small print and small boxes to write in.
-- It wants the account number digit by digit, the amount in figures and again in words, a name, a date and a signature.
-- People who read Hindi better than English, older customers, people with weak eyesight and people who never learnt to read well often ask a stranger at the branch to fill it.
-- That means handing an account number and an amount to someone they do not know, or waiting for a busy staff member.
-- One wrong digit in the account number can get the slip sent back, or worse, and the person cannot check what was written.
+Kamla Devi is 62 (an illustrative scene and person, not a real patient). She has come from her village to the district hospital with her son. She reads very little.
+
+- At registration, a clerk asks her questions out loud and types the answers.
+- Then the doctor asks the same questions again.
+- What is wrong with her is said out loud, never written in her words. Whatever reaches the doctor has passed through someone else's ears and spelling.
+- People who read Hindi better than English, older patients and people with weak eyesight cannot check what was written about them.
 
 ---
 
 ## Slide 3. The solution
 
-**Talk, check, print. No typing, no English needed.**
+**She speaks. She listens. She says haan.**
 
-1. **Pick a slip.** Deposit or withdrawal. Saying "jama" or "nikalna" also picks it.
-2. **Tap the mic and speak.** For example "pachas hazaar jama karna hai, account number 1 2 3 4 5 6 7 8 9 0, naam Ramesh Kumar". The fields fill live while you talk.
-3. **Fix one thing by voice.** "amount galat hai, saath hazaar" changes only the amount. Anything the app is unsure of is marked in amber with the reason, for example "saat (7) or saath (60)?".
-4. **Hear it back.** The app reads the slip aloud in Hindi or English, account number digit by digit, then waits for "haan" or "nahi".
-5. **Print.** A clean slip with the account number in boxes, the amount in figures and in words (English and Hindi), a note table for deposits, and signature lines.
+1. **Her son holds his Android phone and taps the mic.** No install, no account.
+2. **She speaks Hindi.** "मेरा नाम कमला देवी है, उम्र बासठ साल, तीन दिन से बुखार है और सिर में दर्द, शुगर की दवाई लेती हूं". Name, age, symptoms, since when and known illness fill in live.
+3. **The phone reads it back in Hindi.** "नाम, कमला देवी। उम्र, 62 साल। महिला। तकलीफ, बुखार, सिर में दर्द, 3 दिन से।"
+4. **It asks about every doubt, out loud.** If it heard "khansi nahi hai", it asks "क्या खांसी है?" instead of guessing. She answers haan or nahi, or just says the right value.
+5. **"क्या सब सही है?" She says haan.** The card is ready to show at the counter and to the doctor.
 
 ---
 
-## Slide 4. Who it is for, and how many
+## Slide 4. What the doctor gets
 
-**Anyone who uses a bank account but struggles with the paper form.**
+**An English card, with her own words beside it.**
 
-**59.74 crore** people have a Jan Dhan bank account. 46.35 crore of them hold it at a rural or semi-urban branch, and 33.32 crore are women. (Figures as on 11/11/2026.)
-Source: https://pmjdy.gov.in/account
+- Kamla Devi (कमला देवी), 62 years, Female.
+- The complaint in English. "Fever and headache for 3 days."
+- Known illness. "Diabetes (sugar), on medicine."
+- Her own words, untouched. "तीन दिन से बुखार है और सिर में दर्द".
+- Who gave the information, the patient or a family member.
+- Blank lines for the doctor's notes.
+
+**It never diagnoses, triages or suggests medicine.** It records what was said, tags the symptom words it recognised in simple English, and always shows the patient's words next to them. There is no "urgent" flag, because a missed case would be worse than no flag. The card footer says this.
+
+---
+
+## Slide 5. Doesn't ABHA already do this?
+
+**ABHA tells the hospital who you are. Bolke Bharo tells the doctor what is wrong.**
+
+**4 crore** OPD registration tokens have been generated through ABHA Scan and Share, across 579 districts in 35 states and Union Territories, according to the National Health Authority (reported 2 August 2024).
+Source: PTI via ThePrint. https://theprint.in/india/abhas-scan-and-share-service-facilitates-4-crore-opd-registrations-nationwide/2205025/
+
+- Scan and Share lets a patient scan a QR at the OPD registration counter and share their ABHA profile to register. That number shows that patients already scan a QR at the OPD.
+- It shares the ABHA profile, which says who the patient is. It does not capture the complaint in the patient's own words and language.
+- The two fit together. Scan and Share fills the identity part, Bolke Bharo fills what is wrong.
+
+---
+
+## Slide 6. Who it is for, and how many
+
+**Patients who find forms hard, and the family member standing next to them.**
 
 **149 million** Indians were aged 60 or above in 2022, about 10.5 percent of the country. That is projected to reach **347 million** (20.8 percent) by 2050.
 Source: India Ageing Report 2023, UNFPA India and IIPS, page 2. https://india.unfpa.org/sites/default/files/pub-pdf/iar_2023_rgb_web.pdf
 
-These groups overlap, so we do not add them up. Nobody has published a count of how many people need help with a bank slip. Our pilots will measure that at real branches instead of guessing it.
+Nobody has published how many OPD patients cannot read their registration form, so we do not guess it. The pilot will count it at a real OPD.
+
+**One engine, any form.** The same app also fills a bank cash deposit or withdrawal slip from speech, with Indian number words like pachas hazaar and dedh lakh. Forms are a config, not a rewrite.
 
 ---
 
-## Slide 5. What works today
+## Slide 7. What it depends on
 
-**A working web app, not a mock-up.**
-
-- Understands Indian ways of saying money, such as pachas hazaar, dedh lakh, dhai sau, sava lakh, paune do lakh and ek lakh aur bees hazaar, in Roman script, in Devanagari and in digits.
-- Understands spoken digits such as "double five", "triple seven", nau aath saat, and Devanagari numerals.
-- Picks out name, account number, mobile, branch IFSC code, date, and whether it is a deposit or a withdrawal.
-- Flags weak spots, such as a 4 digit account number, a 9 digit mobile, a code with the wrong shape, or "saat or saath".
-- Hindi and English side by side, big buttons, high contrast, phone first.
-- A typing box goes through the same logic, for noisy rooms or a blocked microphone.
-- Parser tests cover real Hinglish and Devanagari sentences. Runs with one command, no keys.
-
----
-
-## Slide 6. What it depends on
-
-**The core costs nothing to run and needs no AI.**
+**The understanding runs on our own rules. No AI key, no cost per use.**
 
 | Part | Today | If it gets costly or stops |
 |---|---|---|
-| Speech to text | Chrome's built-in speech recognition. Free, no key. Audio goes to Google's servers. | The typing box keeps working. The understanding step does not care where the text came from, so a self-hosted Indian-language speech model can be plugged in behind the same call. |
-| Understanding the sentence | Our own rule-based parser, on the device. No AI, no network, no cost. | Nothing to switch off. With AI help off, account numbers never go to an AI service. |
-| Read-back voice | The browser's built-in voice. Free. | If no Hindi voice is installed, the browser uses its default voice, and the full slip is always on screen. |
-| AI help (optional) | Off by default. Works only if a key is set and the person taps "Try AI fill". That sentence then goes to the AI provider, and AI-filled values are marked "please check". | Without a key, or if the service fails, the app says so and keeps the local result. Any compatible provider can be used. |
-| Fonts | Roboto and Noto Sans Devanagari. Free. | Offline, the browser uses system fonts. |
+| Speech to text | Chrome's built-in speech recognition. Free, no key. It runs on Google's servers, so the spoken audio goes to Google and it needs the internet. Chrome for Android is listed as partial support (https://caniuse.com/speech-recognition). | The typing box keeps working with the same logic. The rules only take text, so a self-hosted Indian-language speech model can be plugged in behind the same call. |
+| Understanding the sentence | Our own rule-based parsers for the OPD card and the bank slip. No AI, no network, no cost. | Nothing to switch off. The OPD text is never sent to an AI model. |
+| Read-back and questions | The browser's built-in voice. Free. | If no Hindi voice is installed, the browser uses its default voice. Every question is also shown on screen. |
+| AI help (optional) | Bank slip only, off by default, needs a key. The OPD card never uses AI. | Without a key, or if the service fails, the app says so and keeps the local result. |
+| Hosting | A static page and a tiny server. | Runs anywhere with Docker. |
 
 ---
 
-## Slide 7. Launch plan
+## Slide 8. Launch plan
 
-**Start at the branch, where the slips are filled.**
+**Meet patients in the queue, where they already wait with a phone.**
 
-1. **First 100 users, in person.** Sit near two or three branches in Mumbai, with the branch manager's permission, with a phone and a small printer. Offer to fill slips by voice for anyone who asks for help. Write down every mistake the app makes.
-2. **What we measure.** Time to a finished slip, how many corrections each slip needed, how many slips were confirmed on the first read-back, and how many the counter accepted.
-3. **Families.** Share the web link with the younger family members who already fill slips for parents and grandparents, so the older person can do it alone next time.
-4. **People who already help.** Bank Mitras, senior citizen groups and adult literacy volunteers already help with forms. Give them the link and a printed sheet of example sentences.
-5. **Grow with branches.** Show the pilot numbers to banks and offer a counter tablet or kiosk version, with the bank's own slip layout.
-
-No paid ads. The app is a static page and a tiny server, so hosting stays cheap as usage grows.
+1. **QR poster in the OPD registration queue.** Scan, speak, show the card at the counter. No install, no account.
+2. **Assisted mode.** A family member, an Arogya Mitra at the help desk, or a hospital volunteer holds the phone. The patient only speaks and listens. The app records who gave the information.
+3. **First pilot.** One district hospital OPD, with the hospital's permission. Measure the time to a finished card, how many questions the app had to ask, how many cards were confirmed on the first haan, and whether the doctor asked fewer repeat questions.
+4. **Next, WhatsApp voice notes.** Send a voice note, get the card back. This is the most natural channel for this patient. It needs the paid WhatsApp Business API and server-side speech to text, so it is planned for the finale, not built yet.
+5. **No native app.** It would add an install step for exactly the person who will not install anything. The web app does what this flow needs.
 
 ---
 
-## Slide 8. Limits, said plainly
+## Slide 9. Limits, and try it
 
-**What it does not do yet.**
+**Open it on a phone and speak.**
 
-- Speech quality depends on Chrome's recogniser. Names may come back in Devanagari when Hindi is chosen, and print as heard.
-- Only cash deposit and withdrawal slips today. Money transfer and account opening forms are next.
-- The slip is generic and not issued by any bank. Where a branch wants its own form, the printed slip works as a ready reference to copy from.
-- Firefox and Safari have little or no speech input. The app says so and the typing box still works.
-- Nothing is stored on the server.
+**Limits, said plainly**
+- Speech quality depends on Chrome's recogniser. Hindi on Android Chrome has to be checked on each device.
+- The symptom word list is small on purpose. Anything outside it stays in the patient's words without an English tag.
+- When the app has only one clue to gender, such as "leti hun", it asks aloud instead of guessing.
+- The card and slip are generic, not issued by any hospital or bank. Nothing is stored on the server.
 
----
-
-## Slide 9. Next
-
-**Speak in your own language, walk to the counter with a correct slip.**
-
-- Next 4 weeks. Branch pilot, fix what real voices break, add the money transfer slip.
-- After that. More Indian languages through the same parser approach, and a counter version for banks.
+**Try it**
+- Live: https://bolke-bharo.harshiljani2002.workers.dev (open in Chrome, allow the mic)
+- Code: https://github.com/Harshil-Jani/bolke-bharo
+- Run it yourself with `docker compose up`. No keys, no setup.
 
 Harshil Jani. Built for the Scaler x Wispr Flow hackathon.

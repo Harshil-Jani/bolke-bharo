@@ -1,105 +1,125 @@
-# Bolke Bharo, demo script (2:45)
+# Bolke Bharo, demo script (about 2:30)
 
-Screen recording plus your own voice. Lines under "You say to the app" go into the mic.
-Lines under "Voiceover" are you talking to the viewer.
+For the video. Every spoken line is exact. Four voices:
 
-## Before you hit record
+- **NARRATOR**: Harshil, talking to the viewer. Never recorded while the app's mic is on.
+- **KAMLA**: the patient, speaking into the phone. She speaks Hindi. Lines are given in Devanagari (what Chrome writes on screen) with a romanised version for pronunciation.
+- **APP**: the app's own Hindi voice. These lines come from the app code, so they play by themselves. Do not re-record them.
+- **SON**: holds the phone and taps. He does not speak.
 
-- Run `npm start` and open http://localhost:3000 in Chrome (the mic only works on localhost or HTTPS).
-- **Never talk to the viewer while the mic is listening.** The app treats everything it hears as slip details. The mic button reads "Listening, tap to stop" while it is on. Tap it to stop before every voiceover line.
-- Language toggle at the top right on **हिंदी**. Chrome will write what you say in Devanagari, which the app reads. Names will appear as रमेश कुमार.
-- Rehearse the correction on both toggles (हिंदी and English) and keep the one that works better for your voice. The app's tests cover the romanised sentence "amount galat hai, saath hazaar". The Devanagari version has not been tried on a real mic.
-- Allow the microphone once before recording, so the permission popup is not in the video.
-- Turn the system volume up so the read-back is audible in the recording.
-- Quiet room. Speak at normal speed, with a small pause between the parts of the sentence.
-- Do one full dry run. If the mic mishears something on a take, type the same sentence into the "या यहाँ लिखिए / or type it here" box. It runs the same logic.
-- Do not say a mobile number. It is optional, and the read-back would spend another 10 seconds on it.
+Kamla Devi is an illustrative person, not a real patient. Show "Illustrative" on screen the first time her name appears.
 
-## 0:00 to 0:15. The problem (start screen visible)
+## Setup (not in the video)
 
-Voiceover:
-"Bank slips have tiny boxes and want the amount twice. So many people hand their account number to a stranger for help. Bolke Bharo lets them just say it."
+- Open https://bolke-bharo.harshiljani2002.workers.dev in Chrome (Android phone if Hindi speech works there, laptop Chrome if not). Allow the mic once before recording.
+- Language toggle on **हिंदी**. Form on **अस्पताल पर्ची / Hospital OPD**. Speaker on **मरीज़ खुद / The patient**.
+- Volume up, quiet room.
+- **The mic hears everything while it shows "Listening, tap to stop".** Tap it off before every NARRATOR line. After the APP asks a question, the first word said must be KAMLA's answer.
+- Fallback for any take: type KAMLA's exact Devanagari line into "या यहाँ लिखिए / or type it here" and press Bharo / Fill. Same logic, same result.
+- Rehearse the full OPD flow once before recording. The main sentence and the "khansi nahi hai" question are covered by the app's tests in romanised form; the Devanagari "खांसी नहीं है" version follows the same rule but has not been tried on a real mic.
 
-## 0:15 to 0:25. Pick the slip
+## 0:00 to 0:12. The problem
 
-On screen: tap **पैसे जमा / Cash deposit**.
+On screen: the app's start screen, OPD selected.
 
-Voiceover:
-"I am depositing cash. I could also just say jama or nikalna."
+NARRATOR:
+"At a hospital OPD, a patient who cannot read the form says what is wrong out loud, and someone else types it. Bolke Bharo lets her say it to a phone instead."
 
-## 0:25 to 0:55. Speak the whole thing
+## 0:12 to 0:22. Who holds the phone
 
-On screen: tap the big blue mic button.
+On screen: point at **मरीज़ खुद / The patient**, then at the big mic button. Caption: "Kamla Devi, 62 (illustrative). Her son holds the phone."
 
-You say to the app:
-"pachas hazaar jama karna hai, account number 1 2 3 4 5 6 7 8 9 0, naam Ramesh Kumar"
+NARRATOR:
+"Kamla Devi is sixty-two. Her son holds the phone. She only has to speak."
 
-On screen: tap the mic again to stop. Let the viewer see the filled fields for a second.
+## 0:22 to 0:50. Kamla speaks
 
-Voiceover:
-"One sentence, the way I would say it to a person. Name, account number, amount and today's date are filled. Pachas hazaar became fifty thousand rupees."
+On screen: SON taps the mic. Fields fill live while she talks. SON taps the mic again to stop.
 
-## 0:55 to 1:25. One correction
+KAMLA:
+"मेरा नाम कमला देवी है, उम्र बासठ साल, तीन दिन से बुखार है और सिर में दर्द, शुगर की दवाई लेती हूं, खांसी नहीं है"
+(mera naam Kamla Devi hai, umar baasath saal, teen din se bukhar hai aur sar mein dard, sugar ki dawai leti hun, khansi nahi hai)
 
-Voiceover:
-"Say I got the amount wrong. I do not start over."
+Hold on the filled fields for 2 seconds: name कमला देवी, age 62, Female, fever and headache, 3 days, diabetes (sugar), on medicine. The symptoms field is amber because of "खांसी नहीं है".
 
-On screen: tap the mic.
+NARRATOR (mic off):
+"One sentence, the way she would tell a person. Name, age, symptoms, since when, and her sugar medicine are filled."
 
-You say to the app:
-"amount galat hai, saath hazaar"
+## 0:50 to 1:30. Read-back, one spoken doubt, and haan
 
-On screen: tap the mic again to stop. The note "Theek kiya / Corrected: amount in rupees." appears and only the amount changes to 60,000. Move the cursor to the amount box.
+On screen: SON taps **सुनाइए / Read it back to me**. Everyone stays silent.
 
-Voiceover (mic is off now):
-"Only the amount changed. Everything else stayed. When the app is not sure about a box, it marks it in amber and says why."
+APP:
+"ओपीडी पर्ची। नाम, कमला देवी। उम्र, 62 साल। महिला। तकलीफ, बुखार, सिर में दर्द, 3 दिन से। पहले से, शुगर, दवाई चल रही है।"
 
-## 1:25 to 2:00. Read-back and confirm
+APP:
+"क्या खांसी है? हाँ या नहीं बताइए।"
 
-On screen: tap **सुनाइए / Read it back to me**. Stay silent while it reads. It reads the account number one digit at a time and ends with "हाँ या नहीं बोलिए".
+KAMLA:
+"नहीं"
+(nahi)
 
-As soon as it stops, the app is listening. Your first word must be the answer.
+APP:
+"क्या सब सही है? हाँ या नहीं बताइए।"
 
-You say to the app:
-"haan"
+KAMLA:
+"हाँ"
+(haan)
 
-The slip opens. Only now talk to the viewer.
+On screen: the OPD card opens.
 
-Voiceover:
-"It reads everything back, so someone who cannot read the form can still check it, and confirm by saying haan."
+NARRATOR (mic off):
+"It read everything back, and where it was not sure, it asked her. She never had to read a word."
 
-## 2:00 to 2:25. The slip and print
+## 1:30 to 1:50. The card for the doctor
 
-On screen: scroll slowly over the slip: account number in boxes, ₹ 60,000, amount in words in English and Hindi, note table, signature lines. Then click Print and show Chrome's print dialog with the slip preview. Cancel or save as PDF.
+On screen: scroll slowly over the card. Pause on each of these: "Kamla Devi (कमला देवी)", "62 years / Female", the English complaint line (it should read "Fever and headache for 3 days. Says no cough."), the "PATIENT'S OWN WORDS" box with her Hindi words, "Diabetes (sugar), on medicine", then the footer line.
 
-Voiceover:
-"This is the slip you take to the counter. Amount in figures and in words, in English and Hindi. Print it, or save it on the phone."
+NARRATOR:
+"The doctor gets an English card, with her own words right beside it. It does not diagnose, triage or suggest any medicine. It only records what she said."
 
-## 2:25 to 2:45. What it runs on, and close
+## 1:50 to 2:10. Same engine, a bank slip
 
-On screen: scroll back up to the small grey line "AI help: key not set (local parser in use)".
+On screen: tap **Naya form / Start over**, then **बैंक पर्ची / Bank slip**. Tap the mic.
 
-Voiceover:
-"There is no AI key here. Speech to text is built into Chrome, and the understanding is our own rules, running on the device, so it costs nothing to run. If the mic does not work, you can type the same sentence. Bolke Bharo. Bolo, aur parchi tayyar."
+NARRATOR (speaking into the mic this time, mic on):
+"पचास हज़ार जमा करना है, खाता नंबर एक दो तीन चार पांच छह सात आठ नौ शून्य, नाम रमेश कुमार"
+(pachas hazaar jama karna hai, khata number ek do teen char paanch chhah saat aath nau shunya, naam Ramesh Kumar)
 
-## Timing check
+On screen: tap the mic off. Fields fill: रमेश कुमार, 1234567890, 50,000. Tap **सही है, पर्ची बनाइए / Correct, make my slip**. The deposit slip shows for 2 seconds.
+
+NARRATOR (mic off):
+"The same engine fills a bank slip. Any paper form is just a new config."
+
+## 2:10 to 2:30. No key, runs anywhere
+
+On screen: a plain title card with three lines:
+`No AI key. No cost per use.`
+`docker compose up`
+`bolke-bharo.harshiljani2002.workers.dev`
+
+NARRATOR:
+"There is no AI key here. Speech to text is built into Chrome, and the understanding is our own rules, so it costs nothing per use. Anyone can run it with docker compose up. Bolke Bharo. Bolo, aur form bhar gaya."
+
+## Timing
 
 | Section | Length |
 |---|---|
-| Problem | 15 s |
-| Pick slip | 10 s |
-| Speak | 30 s |
-| Correction | 30 s |
-| Read-back and haan | 35 s |
-| Slip and print | 25 s |
-| Dependencies and close | 20 s |
-| **Total** | **2:45** |
+| Problem | 12 s |
+| Who holds the phone | 10 s |
+| Kamla speaks | 28 s |
+| Read-back, doubt, haan | 40 s |
+| Card for the doctor | 20 s |
+| Bank slip | 20 s |
+| No key, close | 20 s |
+| **Total** | **2:30** |
 
-If the read-back runs long, shorten the voiceover after it, not the read-back itself.
+If the read-back runs long, shorten the NARRATOR line after it. Never cut the APP lines.
 
-## If something goes wrong on a take
+## If a take goes wrong
 
-- Mic hears nothing: the app shows "Kuch sunai nahi diya". Tap the mic again.
-- A field comes out wrong: that is fine to keep in the video. Fix it by voice with "naam galat hai, Ramesh Kumar" or "khata number galat hai, sahi number 1234567890". It shows the correction feature twice.
-- "haan" is not picked up: tap **सही है, पर्ची बनाइए / Correct, make my slip**. Same result.
-- You spoke to the viewer with the mic on and a field changed: tap **Naya form / Start over** and redo that section.
+- The mic hears nothing: the app shows "Kuch sunai nahi diya". Tap the mic again.
+- The amber symptoms field does not appear (Chrome dropped "नहीं"): the app will skip the खांसी question and go straight to "क्या सब सही है?". Either retake, or type the Devanagari line into the text box.
+- A field comes out wrong: fix it by voice with "उम्र गलत है, बासठ साल" (umar galat hai, baasath saal), then tap सुनाइए again.
+- "हाँ" is not picked up: tap **सही है, पर्ची बनाइए / Correct, make the OPD card**. Same card.
+- Someone spoke with the mic on and a field changed: tap **Naya form / Start over** and redo that section.

@@ -5,23 +5,26 @@
 <title>Bolke Bharo, Scaler x Wispr Flow Round 2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,400&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,400&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+  /* Palette taken from public/styles.css of the app. */
   :root {
+    --ground: #f6f1e8;
+    --surface: #fffdf8;
+    --sunken: #f1ebe0;
     --ink: #1d1b16;
     --muted: #5a5348;
-    --soft: #857c6b;
+    --soft: #7a7264;
     --line: #e2d9c9;
-    --bg: #f6f1e8;
-    --primary: #0d5c56;
-    --primary-dark: #083f3b;
-    --primary-soft: #e2efeb;
-    --warn-soft: #fff4e5;
-    --warn-line: #d97706;
+    --accent: #0d5c56;
+    --accent-strong: #083f3b;
+    --accent-soft: #e2efeb;
+    --warn-soft: #fcf0da;
+    --warn-line: #c98a1b;
   }
   @page { size: 1280px 720px; margin: 0; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { background: #e2d9c9; }
+  html, body { background: #d8d2c6; }
   body {
     font-family: 'Roboto', 'Noto Sans Devanagari', sans-serif;
     color: var(--ink);
@@ -34,265 +37,275 @@
     position: relative;
     width: 1280px; height: 720px;
     margin: 24px auto;
-    background: #fff;
-    padding: 64px 88px 56px 88px;
+    background: var(--surface);
+    padding: 60px 88px 56px 88px;
     overflow: hidden;
-    page-break-after: always;
     break-after: page;
+    page-break-after: always;
   }
-  .slide::before {
-    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background: var(--primary);
-  }
-  @media print {
-    html, body { background: #fff; }
-    .slide { margin: 0; box-shadow: none; }
-  }
-  .kicker {
-    font-size: 15px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
-    color: var(--primary); margin-bottom: 18px;
-  }
+  .slide:last-child { break-after: auto; page-break-after: auto; }
+  .slide::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background: var(--accent); }
+  @media print { html, body { background: #fff; } .slide { margin: 0; } }
+
+  .kicker { font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
   .kicker span { color: var(--soft); font-weight: 500; margin-right: 12px; }
-  h1 { font-size: 46px; line-height: 1.1; font-weight: 900; letter-spacing: -.01em; max-width: 1000px; }
-  h1.sm { font-size: 40px; }
-  .lede { font-size: 22px; line-height: 1.5; color: var(--muted); margin-top: 18px; max-width: 980px; }
+  h1 { font-size: 42px; line-height: 1.12; font-weight: 900; letter-spacing: -.01em; max-width: 1060px; }
   .foot {
-    position: absolute; left: 88px; right: 88px; bottom: 26px;
-    display: flex; justify-content: space-between;
-    font-size: 13px; color: var(--soft); letter-spacing: .02em;
+    position: absolute; left: 88px; right: 88px; bottom: 24px;
+    display: flex; justify-content: space-between; font-size: 13px; color: var(--soft);
   }
+  b { font-weight: 700; }
+  .q { font-family: 'Noto Sans Devanagari', 'Roboto', sans-serif; font-weight: 500; color: var(--accent-strong); }
 
-  ul.list { list-style: none; margin-top: 30px; }
-  ul.list li {
-    position: relative; padding-left: 28px; font-size: 21px; line-height: 1.45; margin-bottom: 12px; color: var(--ink);
-  }
-  ul.list li::before {
-    content: ''; position: absolute; left: 0; top: 12px; width: 10px; height: 10px; border-radius: 2px; background: var(--primary);
-  }
-  ul.list.tight li { font-size: 19px; margin-bottom: 9px; }
-  ul.list.tight li::before { top: 11px; }
+  ul.list { list-style: none; margin-top: 26px; }
+  ul.list li { position: relative; padding-left: 28px; font-size: 20px; line-height: 1.45; margin-bottom: 11px; }
+  ul.list li::before { content: ''; position: absolute; left: 0; top: 11px; width: 10px; height: 10px; border-radius: 2px; background: var(--accent); }
+  ul.list.sm li { font-size: 17.5px; margin-bottom: 8px; }
+  ul.list.sm li::before { top: 10px; }
 
-  /* Title slide */
-  .title { background: var(--primary-dark); color: #fff; padding: 80px 96px; }
+  /* 1. Title */
+  .title { background: var(--accent-strong); color: #fff; padding: 76px 96px; }
   .title::before { background: #fff; opacity: .9; }
   .title .brand { display: flex; align-items: baseline; gap: 22px; }
-  .title .brand h1 { font-size: 88px; color: #fff; }
-  .title .brand .hi { font-size: 44px; font-weight: 700; color: #bfe0d9; }
-  .title .tag { font-size: 40px; font-weight: 700; line-height: 1.2; margin-top: 30px; max-width: 900px; }
-  .title p { font-size: 22px; line-height: 1.5; color: #d6ebe6; margin-top: 22px; max-width: 960px; }
-  .title .track {
-    margin-top: 40px; padding: 22px 26px; background: rgba(255,255,255,.08); border-left: 4px solid #fff; max-width: 1000px;
-    font-size: 19px; line-height: 1.5; color: #eef7f4;
-  }
+  .title .brand h1 { font-size: 86px; color: #fff; }
+  .title .brand .hi { font-size: 42px; font-weight: 700; color: #a9d3cc; }
+  .title .tag { font-size: 38px; font-weight: 700; line-height: 1.2; margin-top: 26px; max-width: 980px; }
+  .title p { font-size: 20px; line-height: 1.55; color: #d4e8e4; margin-top: 20px; max-width: 1000px; }
+  .title .track { margin-top: 32px; padding: 20px 24px; background: rgba(255,255,255,.08); border-left: 4px solid #fff; max-width: 1040px; font-size: 18.5px; line-height: 1.5; color: #eef6f4; }
   .title .track b { color: #fff; }
-  .title .foot { color: #a8d1c8; left: 96px; right: 96px; }
+  .title .foot { color: #9cc6bf; left: 96px; right: 96px; }
 
-  /* Steps with screenshot */
-  .split { display: grid; grid-template-columns: 1fr 440px; gap: 48px; margin-top: 26px; }
+  /* 2. Problem */
+  .persona { margin-top: 26px; display: grid; grid-template-columns: 300px 1fr; gap: 40px; }
+  .persona .who { background: var(--ground); border-radius: 14px; padding: 26px 26px; border-top: 5px solid var(--accent); align-self: start; }
+  .persona .who .name { font-size: 30px; font-weight: 900; }
+  .persona .who .age { font-size: 18px; color: var(--muted); margin-top: 4px; }
+  .persona .who p { font-size: 17px; line-height: 1.5; margin-top: 14px; }
+  .persona .who .ill { font-size: 13px; color: var(--soft); margin-top: 14px; font-style: italic; }
+  .persona ul.list { margin-top: 0; }
+
+  /* 3. Solution */
+  .split { display: grid; grid-template-columns: 1fr 300px; gap: 52px; margin-top: 22px; }
   ol.steps { list-style: none; counter-reset: s; }
-  ol.steps li {
-    counter-increment: s; position: relative; padding-left: 52px; margin-bottom: 15px;
-    font-size: 17.5px; line-height: 1.45; color: var(--ink);
-  }
+  ol.steps li { counter-increment: s; position: relative; padding-left: 50px; margin-bottom: 13px; font-size: 17px; line-height: 1.48; }
   ol.steps li::before {
-    content: counter(s); position: absolute; left: 0; top: -1px;
-    width: 34px; height: 34px; border-radius: 50%; background: var(--primary); color: #fff;
-    font-weight: 700; font-size: 17px; display: grid; place-items: center;
+    content: counter(s); position: absolute; left: 0; top: -1px; width: 33px; height: 33px; border-radius: 50%;
+    background: var(--accent); color: #fff; font-weight: 700; font-size: 16px; display: grid; place-items: center;
   }
-  ol.steps b { font-weight: 700; }
-  .shot {
-    border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--bg);
-    box-shadow: 0 10px 30px rgba(17,24,39,.08);
-  }
-  .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
-  /* Crop filled-1440.png to its right-hand "Check the details" panel so the text stays readable.
-     Tuned for the 1932 px wide screenshot; re-check if the screenshot changes. */
-  .shot.crop { position: relative; background: #f1ebe0; }
-  .shot.crop img { position: absolute; width: 225%; height: auto; max-width: none; left: -104%; top: -34%; object-fit: initial; }
-  .slide:last-child { break-after: auto; page-break-after: auto; }
-  .caption { font-size: 13px; color: var(--soft); margin-top: 10px; }
+  .phone { position: relative; width: 300px; height: 456px; border: 8px solid var(--ink); border-radius: 30px; overflow: hidden; background: var(--ground); }
+  /* opd-filled-390.png is 780 px wide; show its "heard" and "filled" part. Re-check if the screenshot changes. */
+  .phone img { position: absolute; width: 284px; height: auto; left: 0; top: -612px; }
+  .caption { font-size: 13px; color: var(--soft); margin-top: 10px; line-height: 1.4; }
+
+  /* 4. Card */
+  .cardsplit { display: grid; grid-template-columns: 1fr 470px; gap: 44px; margin-top: 22px; }
+  .shot { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 10px 28px rgba(29,27,22,.08); }
+  .shot img { display: block; width: 100%; height: auto; }
+  .safety { margin-top: 18px; padding: 16px 20px; background: var(--accent-soft); border-left: 4px solid var(--accent); font-size: 16px; line-height: 1.5; }
+  .safety b { color: var(--accent-strong); }
 
   /* Stats */
-  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 30px; }
-  .stat { background: var(--bg); border-radius: 14px; padding: 28px 30px; border-top: 5px solid var(--primary); }
-  .stat .big { font-size: 64px; font-weight: 900; color: var(--primary); line-height: 1; letter-spacing: -.02em; }
-  .stat .what { font-size: 19px; line-height: 1.45; margin-top: 12px; }
-  .stat .src { font-size: 12.5px; color: var(--muted); margin-top: 14px; line-height: 1.45; word-break: break-all; }
+  .stat { background: var(--ground); border-radius: 14px; padding: 24px 28px; border-top: 5px solid var(--accent); }
+  .stat .big { font-size: 64px; font-weight: 900; color: var(--accent); line-height: 1; letter-spacing: -.02em; }
+  .stat .what { font-size: 18.5px; line-height: 1.45; margin-top: 12px; }
+  .stat .src { font-size: 12.5px; color: var(--muted); margin-top: 12px; line-height: 1.45; word-break: break-all; }
   .stat .src b { color: var(--ink); font-weight: 500; word-break: normal; }
-  .note {
-    margin-top: 24px; padding: 16px 20px; border-left: 4px solid var(--warn-line); background: var(--warn-soft);
-    font-size: 17px; line-height: 1.5;
-  }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 26px; align-items: start; }
+  .two ul.list { margin-top: 0; }
+  .note { padding: 14px 18px; border-left: 4px solid var(--warn-line); background: var(--warn-soft); font-size: 16.5px; line-height: 1.5; }
+  .engine { margin-top: 16px; padding: 16px 20px; background: var(--accent-soft); border-radius: 12px; font-size: 16.5px; line-height: 1.5; }
+  .engine b { color: var(--accent-strong); }
 
   /* Table */
-  table.dep { width: 100%; border-collapse: collapse; margin-top: 22px; font-size: 14.5px; line-height: 1.42; }
-  table.dep th {
-    text-align: left; font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--primary);
-    padding: 0 14px 10px 0; border-bottom: 2px solid var(--ink);
-  }
-  table.dep td { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-  table.dep td:first-child { font-weight: 700; width: 170px; }
-  table.dep td:nth-child(2) { width: 400px; color: var(--muted); }
+  table.dep { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 14px; line-height: 1.42; }
+  table.dep th { text-align: left; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); padding: 0 14px 9px 0; border-bottom: 2px solid var(--ink); }
+  table.dep td { padding: 9px 14px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.dep td:first-child { font-weight: 700; width: 180px; }
+  table.dep td:nth-child(2) { width: 470px; color: var(--muted); }
+  .url { word-break: break-all; }
 
-  /* Launch plan */
-  ol.plan { list-style: none; counter-reset: p; margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 36px; }
-  ol.plan li { counter-increment: p; position: relative; padding-left: 50px; font-size: 16.5px; line-height: 1.45; }
-  ol.plan li::before {
-    content: counter(p); position: absolute; left: 0; top: 0; font-size: 30px; font-weight: 900; color: var(--primary); line-height: 1;
-  }
-  ol.plan b { font-weight: 700; display: block; font-size: 18px; margin-bottom: 2px; }
-  .plan-note { margin-top: 20px; font-size: 17px; color: var(--muted); }
+  /* Launch */
+  ol.plan { list-style: none; counter-reset: p; margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 40px; }
+  ol.plan li { counter-increment: p; position: relative; padding-left: 46px; font-size: 15.5px; line-height: 1.45; }
+  ol.plan li::before { content: counter(p); position: absolute; left: 0; top: 0; font-size: 28px; font-weight: 900; color: var(--accent); line-height: 1; }
+  ol.plan b { display: block; font-size: 17.5px; margin-bottom: 2px; }
+  ol.plan li.later b { color: var(--accent); }
 
-  /* Closing */
-  .close h1 { font-size: 52px; max-width: 1050px; }
-  .close .next { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 44px; }
-  .close .card { background: var(--primary-soft); border-radius: 14px; padding: 26px 28px; }
-  .close .card .label { font-size: 14px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--primary); }
-  .close .card p { font-size: 21px; line-height: 1.45; margin-top: 10px; }
-  .close .sign { margin-top: 44px; font-size: 19px; color: var(--muted); }
-  .close .sign b { color: var(--ink); }
-  .q { font-style: italic; }
+  /* 9. Close */
+  .close-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 24px; }
+  .close-grid h2 { font-size: 15px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+  .try { background: var(--accent-strong); color: #fff; border-radius: 16px; padding: 28px 30px; }
+  .try h2 { color: #a9d3cc; }
+  .try .row { margin-bottom: 16px; }
+  .try .lab { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: #9cc6bf; }
+  .try .val { font-size: 19px; font-weight: 700; margin-top: 3px; word-break: break-all; }
+  .try .val.sm { font-size: 17px; font-weight: 500; }
+  .try code { font-family: 'Roboto Mono', ui-monospace, Menlo, monospace; background: rgba(255,255,255,.12); padding: 2px 8px; border-radius: 6px; font-size: 17px; }
+  .sign { margin-top: 26px; font-size: 17px; color: var(--muted); }
+  .sign b { color: var(--ink); }
 </style>
 </head>
 <body>
 
-<!-- 1. Title -->
+<!-- 1 -->
 <section class="slide title">
   <div class="brand"><h1>Bolke Bharo</h1><span class="hi">बोलके भरो</span></div>
-  <div class="tag">Speak, and your bank slip fills itself.</div>
-  <p>Say it in Hindi, English or Hinglish, the way you would say it to a person. The cash deposit or withdrawal slip fills in front of you, reads itself back for you to confirm, and prints for the branch counter.</p>
-  <div class="track">Track: <b>Everyday access for all.</b> Filling a bank slip is a basic, everyday task, and the people it shuts out are shut out by language, reading and eyesight, not by what they do for a living.</div>
+  <div class="tag">Say what is wrong, in your own language. The doctor gets a clear card.</div>
+  <p>Bolke Bharo fills a paper form by speaking. At a hospital OPD the patient says who they are and what is wrong, in Hindi, English or Hinglish. The phone reads it back, asks out loud about anything it is not sure of, and the doctor gets an English card with the patient's own words printed beside it.</p>
+  <div class="track">Track: <b>Healthcare access.</b> The person who struggles most at the OPD counter is the one who cannot read the form, and here they only ever speak and listen.</div>
   <div class="foot"><span>Scaler x Wispr Flow hackathon, Round 2</span><span>Harshil Jani</span></div>
 </section>
 
-<!-- 2. Problem -->
+<!-- 2 -->
 <section class="slide">
   <div class="kicker"><span>02</span>The problem</div>
-  <h1>A cash slip asks for a lot from someone who finds forms hard.</h1>
-  <ul class="list">
-    <li>The slip has small print and small boxes to write in.</li>
-    <li>It wants the account number digit by digit, the amount in figures and again in words, a name, a date and a signature.</li>
-    <li>People who read Hindi better than English, older customers, people with weak eyesight and people who never learnt to read well often ask a stranger at the branch to fill it.</li>
-    <li>That means handing an account number and an amount to someone they do not know, or waiting for a busy staff member.</li>
-    <li>One wrong digit in the account number can get the slip sent back, or worse, and the person cannot check what was written.</li>
-  </ul>
+  <h1>At the OPD, the patient's own words get lost.</h1>
+  <div class="persona">
+    <div class="who">
+      <div class="name">Kamla Devi</div>
+      <div class="age">62</div>
+      <p>She has come from her village to the district hospital with her son. She reads very little.</p>
+      <div class="ill">An illustrative scene and person, not a real patient.</div>
+    </div>
+    <ul class="list">
+      <li>At registration, a clerk asks her questions out loud and types the answers.</li>
+      <li>Then the doctor asks the same questions again.</li>
+      <li>What is wrong with her is said out loud, never written in her words. Whatever reaches the doctor has passed through someone else's ears and spelling.</li>
+      <li>People who read Hindi better than English, older patients and people with weak eyesight cannot check what was written about them.</li>
+    </ul>
+  </div>
   <div class="foot"><span>Bolke Bharo</span><span>2 / 9</span></div>
 </section>
 
-<!-- 3. Solution -->
+<!-- 3 -->
 <section class="slide">
   <div class="kicker"><span>03</span>The solution</div>
-  <h1 class="sm">Talk, check, print. No typing, no English needed.</h1>
+  <h1>She speaks. She listens. She says haan.</h1>
   <div class="split">
     <ol class="steps">
-      <li><b>Pick a slip.</b> Deposit or withdrawal. Saying "jama" or "nikalna" also picks it.</li>
-      <li><b>Tap the mic and speak.</b> For example <span class="q">"pachas hazaar jama karna hai, account number 1 2 3 4 5 6 7 8 9 0, naam Ramesh Kumar"</span>. The fields fill live while you talk.</li>
-      <li><b>Fix one thing by voice.</b> <span class="q">"amount galat hai, saath hazaar"</span> changes only the amount. Anything the app is unsure of is marked in amber with the reason, for example "saat (7) or saath (60)?".</li>
-      <li><b>Hear it back.</b> The app reads the slip aloud in Hindi or English, account number digit by digit, then waits for "haan" or "nahi".</li>
-      <li><b>Print.</b> A clean slip with the account number in boxes, the amount in figures and in words (English and Hindi), a note table for deposits, and signature lines.</li>
+      <li><b>Her son holds his Android phone and taps the mic.</b> No install, no account.</li>
+      <li><b>She speaks Hindi.</b> <span class="q">"मेरा नाम कमला देवी है, उम्र बासठ साल, तीन दिन से बुखार है और सिर में दर्द, शुगर की दवाई लेती हूं"</span>. Name, age, symptoms, since when and known illness fill in live.</li>
+      <li><b>The phone reads it back in Hindi.</b> <span class="q">"नाम, कमला देवी। उम्र, 62 साल। महिला। तकलीफ, बुखार, सिर में दर्द, 3 दिन से।"</span></li>
+      <li><b>It asks about every doubt, out loud.</b> If it heard "khansi nahi hai", it asks <span class="q">"क्या खांसी है?"</span> instead of guessing. She answers haan or nahi, or just says the right value.</li>
+      <li><b><span class="q">"क्या सब सही है?"</span> She says haan.</b> The card is ready to show at the counter and to the doctor.</li>
     </ol>
     <div>
-      <div class="shot crop" style="height:440px"><img src="../docs/screenshots/filled-1440.png" alt="Bolke Bharo check-the-details panel after speaking one sentence and one correction"></div>
-      <div class="caption">The details panel after one spoken sentence and one correction. Amount was corrected to 60,000.</div>
+      <div class="phone"><img src="../docs/screenshots/opd-filled-390.png" alt="Bolke Bharo on a phone, showing the Hindi sentence it heard and the fields it filled"></div>
+      <div class="caption">On a phone: what it heard, and the fields it filled.</div>
     </div>
   </div>
   <div class="foot"><span>Bolke Bharo</span><span>3 / 9</span></div>
 </section>
 
-<!-- 4. Who and how many -->
+<!-- 4 -->
 <section class="slide">
-  <div class="kicker"><span>04</span>Who it is for, and how many</div>
-  <h1 class="sm">Anyone who uses a bank account but struggles with the paper form.</h1>
-  <div class="stats">
-    <div class="stat">
-      <div class="big">59.74 crore</div>
-      <div class="what">people have a Jan Dhan bank account. 46.35 crore of them hold it at a rural or semi-urban branch, and 33.32 crore are women. (Figures as on 11/11/2026.)</div>
-      <div class="src"><b>Source:</b> https://pmjdy.gov.in/account</div>
+  <div class="kicker"><span>04</span>What the doctor gets</div>
+  <h1>An English card, with her own words beside it.</h1>
+  <div class="cardsplit">
+    <div>
+      <ul class="list sm" style="margin-top:4px">
+        <li>Kamla Devi (<span class="hi">कमला देवी</span>), 62 years, Female.</li>
+        <li>The complaint in English. "Fever and headache for 3 days."</li>
+        <li>Known illness. "Diabetes (sugar), on medicine."</li>
+        <li>Her own words, untouched. <span class="q">"तीन दिन से बुखार है और सिर में दर्द"</span>.</li>
+        <li>Who gave the information, the patient or a family member.</li>
+        <li>Blank lines for the doctor's notes.</li>
+      </ul>
+      <div class="safety"><b>It never diagnoses, triages or suggests medicine.</b> It records what was said, tags the symptom words it recognised in simple English, and always shows the patient's words next to them. There is no "urgent" flag, because a missed case would be worse than no flag. The card footer says this.</div>
     </div>
+    <div class="shot"><img src="../docs/screenshots/opd-card-1440.png" alt="The printed OPD card for Kamla Devi"></div>
+  </div>
+  <div class="foot"><span>Bolke Bharo</span><span>4 / 9</span></div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="kicker"><span>05</span>Doesn't ABHA already do this?</div>
+  <h1>ABHA tells the hospital who you are. Bolke Bharo tells the doctor what is wrong.</h1>
+  <div class="two">
+    <div class="stat">
+      <div class="big">4 crore</div>
+      <div class="what">OPD registration tokens have been generated through ABHA Scan and Share, across 579 districts in 35 states and Union Territories, according to the National Health Authority (reported 2 August 2024).</div>
+      <div class="src"><b>Source: PTI via ThePrint.</b> https://theprint.in/india/abhas-scan-and-share-service-facilitates-4-crore-opd-registrations-nationwide/2205025/</div>
+    </div>
+    <ul class="list">
+      <li>Scan and Share lets a patient scan a QR at the OPD registration counter and share their ABHA profile to register. That number shows that patients already scan a QR at the OPD.</li>
+      <li>It shares the ABHA profile, which says who the patient is. It does not capture the complaint in the patient's own words and language.</li>
+      <li>The two fit together. Scan and Share fills the identity part, Bolke Bharo fills what is wrong.</li>
+    </ul>
+  </div>
+  <div class="foot"><span>Bolke Bharo</span><span>5 / 9</span></div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <div class="kicker"><span>06</span>Who it is for, and how many</div>
+  <h1>Patients who find forms hard, and the family member standing next to them.</h1>
+  <div class="two">
     <div class="stat">
       <div class="big">149 million</div>
       <div class="what">Indians were aged 60 or above in 2022, about 10.5 percent of the country. That is projected to reach <b>347 million</b> (20.8 percent) by 2050.</div>
       <div class="src"><b>Source: India Ageing Report 2023, UNFPA India and IIPS, page 2.</b> https://india.unfpa.org/sites/default/files/pub-pdf/iar_2023_rgb_web.pdf</div>
     </div>
-  </div>
-  <div class="note">These groups overlap, so we do not add them up. Nobody has published a count of how many people need help with a bank slip. Our pilots will measure that at real branches instead of guessing it.</div>
-  <div class="foot"><span>Bolke Bharo</span><span>4 / 9</span></div>
-</section>
-
-<!-- 5. What works today -->
-<section class="slide">
-  <div class="kicker"><span>05</span>What works today</div>
-  <h1 class="sm">A working web app, not a mock-up.</h1>
-  <div class="split" style="grid-template-columns: 1fr 400px; gap: 44px;">
-    <ul class="list tight" style="margin-top:0">
-      <li>Understands Indian ways of saying money, such as pachas hazaar, dedh lakh, dhai sau, sava lakh, paune do lakh and ek lakh aur bees hazaar, in Roman script, in Devanagari and in digits.</li>
-      <li>Understands spoken digits such as "double five", "triple seven", nau aath saat, and Devanagari numerals.</li>
-      <li>Picks out name, account number, mobile, branch IFSC code, date, and whether it is a deposit or a withdrawal.</li>
-      <li>Flags weak spots, such as a 4 digit account number, a 9 digit mobile, a code with the wrong shape, or "saat or saath".</li>
-      <li>Hindi and English side by side, big buttons, high contrast, phone first.</li>
-      <li>A typing box goes through the same logic, for noisy rooms or a blocked microphone.</li>
-      <li>Parser tests cover real Hinglish and Devanagari sentences. Runs with one command, no keys.</li>
-    </ul>
     <div>
-      <div class="shot"><img style="height:auto" src="../docs/screenshots/slip-1440.png" alt="The printable cash deposit slip"></div>
-      <div class="caption">The printable slip, ready for the counter.</div>
+      <div class="note">Nobody has published how many OPD patients cannot read their registration form, so we do not guess it. The pilot will count it at a real OPD.</div>
+      <div class="engine"><b>One engine, any form.</b> The same app also fills a bank cash deposit or withdrawal slip from speech, with Indian number words like pachas hazaar and dedh lakh. Forms are a config, not a rewrite.</div>
     </div>
   </div>
-  <div class="foot"><span>Bolke Bharo</span><span>5 / 9</span></div>
-</section>
-
-<!-- 6. Dependencies -->
-<section class="slide">
-  <div class="kicker"><span>06</span>What it depends on</div>
-  <h1 class="sm">The core costs nothing to run and needs no AI.</h1>
-  <table class="dep">
-    <thead><tr><th>Part</th><th>Today</th><th>If it gets costly or stops</th></tr></thead>
-    <tbody>
-      <tr><td>Speech to text</td><td>Chrome's built-in speech recognition. Free, no key. Audio goes to Google's servers.</td><td>The typing box keeps working. The understanding step does not care where the text came from, so a self-hosted Indian-language speech model can be plugged in behind the same call.</td></tr>
-      <tr><td>Understanding the sentence</td><td>Our own rule-based parser, on the device. No AI, no network, no cost.</td><td>Nothing to switch off. With AI help off, account numbers never go to an AI service.</td></tr>
-      <tr><td>Read-back voice</td><td>The browser's built-in voice. Free.</td><td>If no Hindi voice is installed, the browser uses its default voice, and the full slip is always on screen.</td></tr>
-      <tr><td>AI help (optional)</td><td>Off by default. Works only if a key is set and the person taps "Try AI fill". That sentence then goes to the AI provider, and AI-filled values are marked "please check".</td><td>Without a key, or if the service fails, the app says so and keeps the local result. Any compatible provider can be used.</td></tr>
-      <tr><td>Fonts</td><td>Roboto and Noto Sans Devanagari. Free.</td><td>Offline, the browser uses system fonts.</td></tr>
-    </tbody>
-  </table>
   <div class="foot"><span>Bolke Bharo</span><span>6 / 9</span></div>
 </section>
 
-<!-- 7. Launch plan -->
+<!-- 7 -->
 <section class="slide">
-  <div class="kicker"><span>07</span>Launch plan</div>
-  <h1 class="sm">Start at the branch, where the slips are filled.</h1>
-  <ol class="plan">
-    <li><b>First 100 users, in person.</b>Sit near two or three branches in Mumbai, with the branch manager's permission, with a phone and a small printer. Offer to fill slips by voice for anyone who asks for help. Write down every mistake the app makes.</li>
-    <li><b>What we measure.</b>Time to a finished slip, how many corrections each slip needed, how many slips were confirmed on the first read-back, and how many the counter accepted.</li>
-    <li><b>Families.</b>Share the web link with the younger family members who already fill slips for parents and grandparents, so the older person can do it alone next time.</li>
-    <li><b>People who already help.</b>Bank Mitras, senior citizen groups and adult literacy volunteers already help with forms. Give them the link and a printed sheet of example sentences.</li>
-    <li><b>Grow with branches.</b>Show the pilot numbers to banks and offer a counter tablet or kiosk version, with the bank's own slip layout.</li>
-  </ol>
-  <p class="plan-note">No paid ads. The app is a static page and a tiny server, so hosting stays cheap as usage grows.</p>
+  <div class="kicker"><span>07</span>What it depends on</div>
+  <h1>The understanding runs on our own rules. No AI key, no cost per use.</h1>
+  <table class="dep">
+    <thead><tr><th>Part</th><th>Today</th><th>If it gets costly or stops</th></tr></thead>
+    <tbody>
+      <tr><td>Speech to text</td><td>Chrome's built-in speech recognition. Free, no key. It runs on Google's servers, so the spoken audio goes to Google and it needs the internet. Chrome for Android is listed as partial support (<span class="url">https://caniuse.com/speech-recognition</span>).</td><td>The typing box keeps working with the same logic. The rules only take text, so a self-hosted Indian-language speech model can be plugged in behind the same call.</td></tr>
+      <tr><td>Understanding the sentence</td><td>Our own rule-based parsers for the OPD card and the bank slip. No AI, no network, no cost.</td><td>Nothing to switch off. The OPD text is never sent to an AI model.</td></tr>
+      <tr><td>Read-back and questions</td><td>The browser's built-in voice. Free.</td><td>If no Hindi voice is installed, the browser uses its default voice. Every question is also shown on screen.</td></tr>
+      <tr><td>AI help (optional)</td><td>Bank slip only, off by default, needs a key. The OPD card never uses AI.</td><td>Without a key, or if the service fails, the app says so and keeps the local result.</td></tr>
+      <tr><td>Hosting</td><td>A static page and a tiny server.</td><td>Runs anywhere with Docker.</td></tr>
+    </tbody>
+  </table>
   <div class="foot"><span>Bolke Bharo</span><span>7 / 9</span></div>
 </section>
 
-<!-- 8. Limits -->
+<!-- 8 -->
 <section class="slide">
-  <div class="kicker"><span>08</span>Limits, said plainly</div>
-  <h1 class="sm">What it does not do yet.</h1>
-  <ul class="list">
-    <li>Speech quality depends on Chrome's recogniser. Names may come back in Devanagari when Hindi is chosen, and print as heard.</li>
-    <li>Only cash deposit and withdrawal slips today. Money transfer and account opening forms are next.</li>
-    <li>The slip is generic and not issued by any bank. Where a branch wants its own form, the printed slip works as a ready reference to copy from.</li>
-    <li>Firefox and Safari have little or no speech input. The app says so and the typing box still works.</li>
-    <li>Nothing is stored on the server.</li>
-  </ul>
+  <div class="kicker"><span>08</span>Launch plan</div>
+  <h1>Meet patients in the queue, where they already wait with a phone.</h1>
+  <ol class="plan">
+    <li><b>QR poster in the OPD registration queue.</b>Scan, speak, show the card at the counter. No install, no account.</li>
+    <li><b>Assisted mode.</b>A family member, an Arogya Mitra at the help desk, or a hospital volunteer holds the phone. The patient only speaks and listens. The app records who gave the information.</li>
+    <li><b>First pilot.</b>One district hospital OPD, with the hospital's permission. Measure the time to a finished card, how many questions the app had to ask, how many cards were confirmed on the first haan, and whether the doctor asked fewer repeat questions.</li>
+    <li class="later"><b>Next, WhatsApp voice notes.</b>Send a voice note, get the card back. This is the most natural channel for this patient. It needs the paid WhatsApp Business API and server-side speech to text, so it is planned for the finale, not built yet.</li>
+    <li><b>No native app.</b>It would add an install step for exactly the person who will not install anything. The web app does what this flow needs.</li>
+  </ol>
   <div class="foot"><span>Bolke Bharo</span><span>8 / 9</span></div>
 </section>
 
-<!-- 9. Close -->
-<section class="slide close">
-  <div class="kicker"><span>09</span>Next</div>
-  <h1>Speak in your own language, walk to the counter with a correct slip.</h1>
-  <div class="next">
-    <div class="card"><div class="label">Next 4 weeks</div><p>Branch pilot, fix what real voices break, add the money transfer slip.</p></div>
-    <div class="card"><div class="label">After that</div><p>More Indian languages through the same parser approach, and a counter version for banks.</p></div>
+<!-- 9 -->
+<section class="slide">
+  <div class="kicker"><span>09</span>Limits, and try it</div>
+  <h1>Open it on a phone and speak.</h1>
+  <div class="close-grid">
+    <div>
+      <h2>Limits, said plainly</h2>
+      <ul class="list sm" style="margin-top:0">
+        <li>Speech quality depends on Chrome's recogniser. Hindi on Android Chrome has to be checked on each device.</li>
+        <li>The symptom word list is small on purpose. Anything outside it stays in the patient's words without an English tag.</li>
+        <li>When the app has only one clue to gender, such as "leti hun", it asks aloud instead of guessing.</li>
+        <li>The card and slip are generic, not issued by any hospital or bank. Nothing is stored on the server.</li>
+      </ul>
+    </div>
+    <div class="try">
+      <h2>Try it</h2>
+      <div class="row"><div class="lab">Live</div><div class="val">https://bolke-bharo.harshiljani2002.workers.dev</div><div class="val sm">Open in Chrome, allow the mic.</div></div>
+      <div class="row"><div class="lab">Code</div><div class="val">https://github.com/Harshil-Jani/bolke-bharo</div></div>
+      <div class="row"><div class="lab">Run it yourself</div><div class="val sm"><code>docker compose up</code>. No keys, no setup.</div></div>
+    </div>
   </div>
   <p class="sign"><b>Harshil Jani.</b> Built for the Scaler x Wispr Flow hackathon.</p>
   <div class="foot"><span>Bolke Bharo</span><span>9 / 9</span></div>
