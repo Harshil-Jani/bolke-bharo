@@ -1,0 +1,13 @@
+services:
+  app:
+    build: .
+    image: bolke-bharo:latest
+    ports:
+      - "3000:3000"
+    environment:
+      # Optional. Without a key the app runs fully on its local parser
+      # and shows "key not set" for the AI help button.
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.openai.com/v1}
+    restart: unless-stopped

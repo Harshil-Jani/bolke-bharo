@@ -1,0 +1,19 @@
+{
+  "name": "bolke-bharo",
+  "version": "1.0.0",
+  "description": "Speak in Hindi, English or Hinglish and an Indian bank deposit or withdrawal slip fills itself.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/",
+    "screenshots": "node scripts/screenshot.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.1"
+  }
+}
