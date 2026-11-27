@@ -54,7 +54,7 @@ try {
     await page.waitForTimeout(1500); // let the field highlight animation finish
     if (name === '390') {
       // What the phone really shows mid-form: the sticky confirm bar at the bottom.
-      await page.evaluate(() => document.querySelector('#w-since').scrollIntoView({ block: 'center' }));
+      await page.evaluate(() => document.querySelector('#w-age').scrollIntoView({ block: 'center' }));
       await page.screenshot({ path: join(OUT, 'opd-sticky-390.png') });
     }
     // Full-page captures stitch the page and misplace sticky bars, so let it sit in flow for these.

@@ -248,9 +248,9 @@ input::placeholder { color: #776f62; font-weight: 400; }
 .field-sub { font-size: 14px; color: var(--muted); margin: 0; }
 .field-sub:empty { display: none; }
 .field[data-state='low'] .field-sub { color: var(--warn); font-weight: 500; }
-.field.flash input { animation: flash 1.2s var(--ease); }
+.field.flash input, .field.flash textarea { animation: flash 1.2s var(--ease); }
 @keyframes flash { 0% { background: var(--accent-soft); box-shadow: 0 0 0 3px rgb(13 92 86 / 35%); } 100% { box-shadow: 0 0 0 0 rgb(13 92 86 / 0%); } }
-@media (prefers-reduced-motion: reduce) { .field.flash input { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .field.flash input, .field.flash textarea { animation: none; } }
 
 .actions { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
 @media (min-width: 560px) { .actions { grid-template-columns: 1fr 1fr; } }
@@ -273,6 +273,7 @@ input::placeholder { color: #776f62; font-weight: 400; }
 }
 
 textarea { resize: vertical; line-height: 1.4; padding-top: 12px; padding-bottom: 12px; }
+textarea.grow { resize: none; field-sizing: content; min-height: var(--tap); overflow-wrap: anywhere; }
 textarea:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px rgb(13 92 86 / 22%); }
 .field[data-state='empty'] textarea { border-style: dashed; }
 .field[data-state='ok'] textarea { border-color: var(--ok-line); }
@@ -388,6 +389,8 @@ textarea:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3
 }
 
 @media (max-width: 600px) {
+  html { scroll-padding-bottom: 112px; }
+  .m-hide { display: none; }
   /* Sticky confirm bar: the helper can confirm from anywhere in the long OPD form. */
   .actions {
     position: sticky; bottom: 0; z-index: 5; grid-template-columns: 2fr 3fr; gap: 8px;

@@ -52,6 +52,8 @@ const hasValue = (f) => f && f.value !== '' && f.value != null && !(Array.isArra
 
 // ---------- building the screen for the chosen form ----------
 
+const GROW = new Set(['opd:name', 'opd:area', 'opd:symptoms', 'opd:since', 'opd:conditions', 'bank:name']);
+
 function buildForm() {
   const f = form();
   // Form-specific choice under the form picker: who is speaking, or deposit/withdraw.
@@ -74,9 +76,14 @@ function buildForm() {
   const list = $('#field-list');
   list.replaceChildren();
   for (const def of f.fields) {
+    const describedBy = `s-${def.id} c-${def.id}`;
     const input = def.multiline
-      ? el('textarea', { id: `f-${def.id}`, rows: '3', autocomplete: 'off', 'aria-describedby': `s-${def.id} c-${def.id}` })
-      : el('input', { id: `f-${def.id}`, type: 'text', inputmode: def.mode, autocomplete: 'off', 'aria-describedby': `s-${def.id} c-${def.id}` });
+      ? el('textarea', { id: `f-${def.id}`, rows: '3', autocomplete: 'off', 'aria-describedby': describedBy })
+      : GROW.has(`${f.id}:${def.id}`)
+        // One-line values that can run long on a phone: a box that grows instead of cutting the text off.
+        ? el('textarea', { id: `f-${def.id}`, rows: '1', class: 'grow', inputmode: def.mode, autocomplete: 'off', 'aria-describedby': describedBy })
+        : el('input', { id: `f-${def.id}`, type: 'text', inputmode: def.mode, autocomplete: 'off', 'aria-describedby': describedBy });
+    if (input.classList.contains('grow')) input.addEventListener('keydown', (e) => { if (e.key === 'Enter') e.preventDefault(); });
     input.addEventListener('input', () => onManualEdit(def, input.value));
     list.append(el('div', { class: 'field', id: `w-${def.id}`, 'data-state': 'empty' },
       el('div', { class: 'field-head' },
@@ -322,7 +329,11 @@ function confirmOutput() {
   const miss = form().missing(state.fields);
   if (miss.length) {
     setStatus(`Pehle yeh bhariye / Please fill: ${miss.map(label).join(', ')}.`, 'error');
-    $(`#f-${miss[0]}`)?.focus();
+    // On a phone the status box is far up the page, so flash the missing fields and bring the first one into view.
+    render(state.fields, miss);
+    const first = $(`#f-${miss[0]}`);
+    first?.focus({ preventScroll: true });
+    first?.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     return;
   }
   const lows = form().fields.filter((d) => hasValue(state.fields[d.id]) && state.fields[d.id].confidence < LOW);
