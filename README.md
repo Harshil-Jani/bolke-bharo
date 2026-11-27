@@ -1,5 +1,7 @@
 # Bolke Bharo (बोलके भरो)
 
+**Try it live:** https://bolke-bharo.harshiljani2002.workers.dev (open in Chrome, allow the mic)
+
 Speak, and your bank slip fills itself. Say what you want in Hindi, English or Hinglish
 (for example "pachas hazaar jama karna hai, account number 1 2 3 4 5 6 7 8 9 0, naam Ramesh Kumar")
 and a cash deposit or withdrawal slip fills in front of you, reads itself back, and prints.

@@ -11,9 +11,12 @@
   "scripts": {
     "start": "node server.js",
     "test": "node --test test/",
-    "screenshots": "node scripts/screenshot.mjs"
+    "screenshots": "node scripts/screenshot.mjs",
+    "deploy": "wrangler deploy",
+    "preview": "wrangler dev"
   },
   "devDependencies": {
-    "playwright": "^1.65.1"
+    "playwright": "^1.65.1",
+    "wrangler": "^4.168.0"
   }
 }
