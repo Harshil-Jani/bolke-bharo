@@ -20,6 +20,12 @@ const english = (s) => (hasDevanagari(s) ? `${toLatin(s)} (${s})` : String(s || 
 const listEn = (f) => (f?.value || []).map((x) => x.en).join(', ');
 const listFromText = (raw) => raw.split(',').map((x) => x.trim()).filter(Boolean).map((x) => ({ id: `typed:${x}`, en: x, hi: x }));
 
+/** True when a value was heard but never made certain (amber on screen, question not answered). */
+export const unsure = (f) => !!f && f.value !== '' && f.value != null && f.confidence < LOW && f.source !== 'confirmed' && f.source !== 'typed';
+export const NOT_CONFIRMED = 'not confirmed / पक्का नहीं';
+/** "7 years" -> "7 years (not confirmed / पक्का नहीं)" when that field is still unsure, so the doctor knows. */
+export const markUnsure = (text, f) => (text && unsure(f) ? `${text} (${NOT_CONFIRMED})` : text);
+
 const GENDER_TEXT = { female: 'Female / महिला', male: 'Male / पुरुष', other: 'Other / अन्य' };
 function genderFromText(raw) {
   const t = raw.trim().toLowerCase();
@@ -99,7 +105,8 @@ const opd = {
     const v = (id) => fields[id]?.value;
     const speaker = v('speaker');
     const g = v('gender');
-    const ageSex = [v('age') ? `${v('age')} years` : '', g === 'female' ? 'Female' : g === 'male' ? 'Male' : g ? String(g) : ''].filter(Boolean).join(' / ');
+    const ageSex = [markUnsure(v('age') ? `${v('age')} years` : '', fields.age),
+      markUnsure(g === 'female' ? 'Female' : g === 'male' ? 'Male' : g ? String(g) : '', fields.gender)].filter(Boolean).join(' / ');
     const row = (hi, en, value) => el('div', { class: 'slip-row' },
       el('dt', {}, el('span', { lang: 'hi', text: hi }), el('span', { text: en })),
       el('dd', { text: value || '-' }));
@@ -114,10 +121,10 @@ const opd = {
           el('div', {}, 'OPD No: ', el('span', { class: 'blank short' }))),
         el('div', { class: 'slip-title' }, 'OPD REGISTRATION CARD', el('span', { lang: 'hi', text: 'ओपीडी पंजीकरण और तकलीफ पर्ची' }))),
       el('dl', {},
-        row('मरीज़ का नाम', 'Patient name', english(v('name'))),
+        row('मरीज़ का नाम', 'Patient name', markUnsure(english(v('name')), fields.name)),
         row('उम्र / लिंग', 'Age / Sex', ageSex),
-        row('मोबाइल', 'Mobile', v('mobile')),
-        row('गांव / इलाका', 'Village / area', english(v('area'))),
+        row('मोबाइल', 'Mobile', markUnsure(v('mobile'), fields.mobile)),
+        row('गांव / इलाका', 'Village / area', markUnsure(english(v('area')), fields.area)),
         row('जानकारी दी', 'Information given by', speaker?.who === 'family' ? cap(speaker.en) : 'Patient (self)')),
       el('div', { class: 'opd-complaint' },
         el('div', { class: 'opd-col' },
@@ -128,7 +135,7 @@ const opd = {
           el('h3', {}, "Patient's own words", el('span', { lang: 'hi', text: 'मरीज़ के अपने शब्द' })),
           el('blockquote', { lang: hasDevanagari(words) ? 'hi' : 'en', text: words ? `"${words}"` : '-' }))),
       el('dl', {},
-        row('पुरानी बीमारी', 'Known illness', (v('conditions') || []).map((c) => (c.meds ? `${cap(c.en)}, on medicine` : cap(c.en))).join('; '))),
+        row('पुरानी बीमारी', 'Known illness', markUnsure((v('conditions') || []).map((c) => (c.meds ? `${cap(c.en)}, on medicine` : cap(c.en))).join('; '), fields.conditions))),
       el('div', { class: 'opd-notes' },
         el('span', { text: "Doctor's notes / डॉक्टर के नोट्स" }),
         el('i'), el('i'), el('i'), el('i')),
@@ -210,12 +217,12 @@ const bank = {
         el('div', { class: 'slip-title' }, s.en, el('span', { lang: 'hi', text: s.hi }))),
       el('dl', {},
         row('तारीख', 'Date', v('date')),
-        row('खाता नंबर', 'Account number', boxes),
-        row('खाताधारक का नाम', 'Account holder name', english(v('name'))),
-        row('रकम (अंकों में)', 'Amount (figures)', `₹ ${fmtINR(v('amount'))}`),
+        row('खाता नंबर', 'Account number', unsure(fields.account) ? el('div', {}, boxes, el('span', { class: 'unsure', text: `(${NOT_CONFIRMED})` })) : boxes),
+        row('खाताधारक का नाम', 'Account holder name', markUnsure(english(v('name')), fields.name)),
+        row('रकम (अंकों में)', 'Amount (figures)', markUnsure(`₹ ${fmtINR(v('amount'))}`, fields.amount)),
         row('रकम (शब्दों में)', 'Amount (words)', `${amountInWords(v('amount'))} / ${amountInWords(v('amount'), 'hi')}`, 'words'),
-        row('मोबाइल नंबर', 'Mobile number', v('mobile')),
-        row('IFSC कोड', 'Branch IFSC', v('ifsc'))),
+        row('मोबाइल नंबर', 'Mobile number', markUnsure(v('mobile'), fields.mobile)),
+        row('IFSC कोड', 'Branch IFSC', markUnsure(v('ifsc'), fields.ifsc))),
       type === 'deposit' ? denoms : null,
       el('div', { class: 'signs' },
         el('div', {}, el('span', { lang: 'hi', text: s.who[0] }), ' / ', s.who[1]),

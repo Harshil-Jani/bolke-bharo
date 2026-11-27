@@ -121,6 +121,7 @@ always marked "please check".
 
 ```
 server.js               tiny Node server (built-ins only) + /api/status + /api/parse-llm
+worker.js               Cloudflare Worker for the live demo: serves public/, answers /api/status (AI off)
 public/parser.js        number words, digits and the bank slip parser
 public/opd.js           OPD parser: symptoms, durations, known illness, who is speaking, own words
 public/voice.js         read-back text and the spoken doubt questions
