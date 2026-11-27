@@ -369,6 +369,37 @@ textarea:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3
   .slip-bank .blank { min-width: 120px; }
 }
 
+/* Field badge: stays on the label row; the label wraps instead of pushing the badge down. */
+.field-head { flex-wrap: nowrap; align-items: flex-start; }
+.field-head label { min-width: 0; padding-top: 4px; }
+.chip { flex: none; }
+.field[data-state='guess'] .chip { color: var(--warn); background: var(--warn-soft); --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6.5' fill='none' stroke='black' stroke-width='1.8'/%3E%3Cpath d='M6 6.2a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.6' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='12' r='1.1' fill='black'/%3E%3C/svg%3E"); }
+.field[data-state='guess'] input { border-color: var(--warn-line); border-style: dashed; }
+.field[data-state='guess'] .field-sub { color: var(--warn); }
+
+/* Empty transcript reads as a placeholder, not as something heard. */
+.transcript-text.is-empty { color: var(--muted); font-weight: 400; font-size: 16px; }
+
+/* The app is asking a question out loud: make it look like a question, not a notice. */
+.status.ask { background: var(--surface); color: var(--ink); border: 2px solid var(--accent); font-size: 20px; font-weight: 700; padding: 16px; }
+.status.ask::before {
+  color: var(--accent); width: 24px; height: 24px; margin-top: 2px;
+  --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 4h16v12H9l-5 4z' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M10 8.3a2 2 0 1 1 2.7 1.9c-.5.2-.7.5-.7 1' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='13.3' r='1' fill='black'/%3E%3C/svg%3E");
+}
+
+@media (max-width: 600px) {
+  /* Sticky confirm bar: the helper can confirm from anywhere in the long OPD form. */
+  .actions {
+    position: sticky; bottom: 0; z-index: 5; grid-template-columns: 2fr 3fr; gap: 8px;
+    margin: 24px calc(var(--space) * -1) 0; padding: 12px var(--space) calc(12px + env(safe-area-inset-bottom));
+    background: var(--surface); border-top: 1px solid var(--line-strong);
+    box-shadow: 0 -4px 12px -6px rgb(60 45 20 / 18%);
+  }
+  .actions .btn-big { min-height: 64px; font-size: 18px; padding: 8px 12px; }
+  .actions .btn .en { font-size: 14px; }
+  .status.ask { font-size: 18px; }
+}
+
 @media print {
   @page { margin: 12mm; }
   body { background: #fff; font-size: 12pt; }

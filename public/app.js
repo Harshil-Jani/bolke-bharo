@@ -40,6 +40,8 @@ const svg = (d) => {
   return s;
 };
 
+const EMPTY_HEARD = 'Abhi kuch nahi suna. / Nothing yet.';
+
 function setStatus(msg, kind = '') {
   const s = $('#status');
   s.className = `status ${kind}`.trim();
@@ -95,12 +97,14 @@ function render(fields = state.fields, changed = []) {
     const input = $(`#f-${def.id}`);
     const has = hasValue(fv);
     const st = !has ? 'empty' : fv.confidence < LOW ? 'low' : 'ok';
-    wrap.dataset.state = st;
+    // A guess (gender from how it was said) is shown as "check this" even when confident.
+    wrap.dataset.state = st === 'ok' && fv.source === 'guess' ? 'guess' : st;
     if (document.activeElement !== input) input.value = has ? (def.show ? def.show(fv) : String(fv.value)) : '';
     input.setAttribute('aria-invalid', st === 'low' ? 'true' : 'false');
     $(`#c-${def.id}`).textContent = st === 'empty'
       ? (def.required ? 'बाकी / Needed' : 'Optional')
       : st === 'low' ? 'जाँचिए / Please check'
+        : fv.source === 'guess' ? 'अंदाज़ा / Guessed'
         : fv.source === 'default' ? 'अपने आप / Auto'
           : fv.source === 'typed' ? 'आपने लिखा / Typed'
             : fv.source === 'confirmed' ? 'पक्का / Confirmed' : 'सुन लिया / Heard';
@@ -213,6 +217,7 @@ function stopListening() {
 function showTranscript(finals, interim) {
   const p = $('#transcript');
   p.textContent = finals.trim();
+  p.classList.toggle('is-empty', finals === EMPTY_HEARD && !interim);
   if (interim) p.append(' ', el('span', { class: 'interim', text: interim }));
 }
 
@@ -224,8 +229,8 @@ function pickVoice(lang) {
 }
 
 /** Say something, show it, then run `then` (usually: listen for the answer). */
-function say(text, then) {
-  setStatus(text);
+function say(text, then, kind = '') {
+  setStatus(text, kind);
   if (!('speechSynthesis' in window)) {
     setStatus(`${text} (Is browser mein awaaz nahi chalti. / Speech output not supported.)`, 'warn');
     if (then) then();
@@ -258,11 +263,11 @@ function nextQuestion() {
   if (d) {
     state.asked[d.key] = (state.asked[d.key] || 0) + 1;
     state.step = { kind: 'doubt', d };
-    say(d.say, listenForAnswer);
+    say(d.say, listenForAnswer, 'ask');
     return;
   }
   state.step = { kind: 'confirm' };
-  say(finalQuestion(state.lang), listenForAnswer);
+  say(finalQuestion(state.lang), listenForAnswer, 'ask');
 }
 
 function onAnswer(text) {
@@ -285,7 +290,7 @@ function onAnswer(text) {
       const r = d.no(state.fields);
       if (r.fields) { state.fields = r.fields; render(state.fields, [d.field]); nextQuestion(); return; }
       state.step = { kind: 'value', field: d.field };
-      say(askAgain(d.field, state.lang), listenForAnswer);
+      say(askAgain(d.field, state.lang), listenForAnswer, 'ask');
     } else {
       takeValue(d.field, text);
     }
@@ -391,7 +396,7 @@ function reset(message) {
   state.pending = null;
   state.step = null;
   $('#out-section').hidden = true;
-  showTranscript('Abhi kuch nahi suna. / Nothing yet.', '');
+  showTranscript(EMPTY_HEARD, '');
   render();
   if (message) setStatus(message);
 }
