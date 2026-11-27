@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bolke Bharo | बोलके भरो: bank slip, filled by voice</title>
-  <meta name="description" content="Speak in Hindi, English or Hinglish and a bank deposit or withdrawal slip fills itself.">
+  <title>Bolke Bharo | बोलके भरो: paper forms, filled by speaking</title>
+  <meta name="description" content="Speak in Hindi, English or Hinglish and a hospital OPD card or a bank slip fills itself. No typing, no reading needed.">
   <meta name="theme-color" content="#0d5c56">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,33 +32,19 @@
 
   <main id="main">
     <section class="intro">
-      <h1><span lang="hi">बैंक की पर्ची, बोलकर भरिए</span><span class="en">Speak, and your bank slip fills itself</span></h1>
-      <p class="intro-sub">Hindi, English ya Hinglish, jaise aap normally bolte hain.</p>
+      <h1><span lang="hi">फ़ॉर्म, बोलकर भरिए</span><span class="en">Say it, and the form fills itself</span></h1>
+      <p class="intro-sub">Hindi, English ya Hinglish, jaise aap normally bolte hain. Padhna ya likhna zaroori nahi.</p>
     </section>
 
     <div class="layout">
       <div class="col">
         <section class="card speak" aria-labelledby="speak-title">
           <h2 id="speak-title" class="step"><span class="step-no">1</span><span><span lang="hi">बोलिए</span> <span class="en">Speak</span></span></h2>
-          <fieldset class="picker">
-            <legend class="sr-only">Slip type / पर्ची</legend>
-            <div class="picker-options">
-              <label class="slip-option">
-                <input type="radio" name="slipType" value="deposit" checked>
-                <span class="slip-face">
-                  <svg class="slip-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0-4-4m4 4 4-4M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
-                  <span><span class="opt-hi" lang="hi">पैसे जमा</span><span class="opt-en">Cash deposit</span></span>
-                </span>
-              </label>
-              <label class="slip-option">
-                <input type="radio" name="slipType" value="withdraw">
-                <span class="slip-face">
-                  <svg class="slip-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14V3m0 0L8 7m4-4 4 4M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
-                  <span><span class="opt-hi" lang="hi">पैसे निकालना</span><span class="opt-en">Cash withdrawal</span></span>
-                </span>
-              </label>
-            </div>
+          <fieldset class="picker form-picker">
+            <legend class="sub-legend">Form chuniye / Choose a form</legend>
+            <div id="form-tabs" class="picker-options form-tabs"></div>
           </fieldset>
+          <fieldset id="sub-picker" class="picker sub-picker"></fieldset>
           <div class="mic-wrap">
             <button type="button" id="mic" class="mic" aria-pressed="false" aria-describedby="mic-help">
               <span class="mic-key" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40"><path fill="currentColor" d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 1 0-7 0v6A3.5 3.5 0 0 0 12 15Zm6-3.5a1 1 0 1 0-2 0 4 4 0 0 1-8 0 1 1 0 1 0-2 0 6 6 0 0 0 5 5.91V20H8.5a1 1 0 1 0 0 2h7a1 1 0 1 0 0-2H13v-2.59a6 6 0 0 0 5-5.91Z"/></svg></span>
@@ -66,7 +52,7 @@
               <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
             </button>
             <p id="mic-help" class="hint">
-              <span class="hint-label">Aise boliye / Say it like this</span> <q>pachas hazaar jama karna hai, account number 1 2 3 4 5 6 7 8 9 0, naam Ramesh Kumar</q>
+              <span class="hint-label">Aise boliye / Say it like this</span> <q id="example"></q>
             </p>
           </div>
           <div class="transcript" aria-live="off">
@@ -77,11 +63,11 @@
           <form id="type-form" class="type-form">
             <label for="type-input"><span lang="hi">या यहाँ लिखिए</span> <span class="en">or type it here</span></label>
             <div class="type-row">
-              <input id="type-input" type="text" autocomplete="off" placeholder="dedh lakh nikalna hai">
+              <input id="type-input" type="text" autocomplete="off" placeholder="">
               <button type="submit" class="btn btn-secondary">Bharo / Fill</button>
             </div>
           </form>
-          <div class="ai-row">
+          <div id="ai-row" class="ai-row">
             <span id="ai-status" class="ai-status">AI help: checking...</span>
             <button type="button" id="ai-btn" class="btn btn-ghost" disabled>Try AI fill</button>
           </div>
@@ -91,7 +77,7 @@
       <div class="col">
         <section class="card fields" aria-labelledby="fields-title">
           <h2 id="fields-title" class="step"><span class="step-no">2</span><span><span lang="hi">जाँचिए</span> <span class="en">Check the details</span></span></h2>
-          <p class="hint">Galti ho to boliye: <q>amount galat hai, saath hazaar</q>. Ya box mein khud likhiye.</p>
+          <p class="hint">Galti ho to boliye: <q id="correction-hint"></q>. Ya box mein khud likhiye. "Sunaiye" dabane par app shak wali baatein bhi poochhega.</p>
           <div id="field-list" class="field-list"></div>
           <div class="actions">
             <button type="button" id="readback" class="btn btn-secondary btn-big">
@@ -106,9 +92,9 @@
       </div>
     </div>
 
-    <section id="slip-section" class="slip-section" hidden aria-labelledby="slip-heading">
+    <section id="out-section" class="slip-section" hidden aria-labelledby="slip-heading">
       <div class="slip-toolbar">
-        <h2 id="slip-heading" tabindex="-1"><span lang="hi">आपकी पर्ची तैयार है</span> <span class="en">Your slip is ready</span></h2>
+        <h2 id="slip-heading" tabindex="-1"></h2>
         <button type="button" id="print" class="btn btn-primary btn-big">Print / Save PDF</button>
       </div>
       <div id="slip" class="slip"></div>
@@ -116,7 +102,7 @@
   </main>
 
   <footer class="footer">
-    <p>Speech to text uses your browser's recogniser (in Chrome this runs on Google's servers). This app stores nothing you say. Check every detail before you hand the slip at the counter.</p>
+    <p>Speech to text uses your browser's recogniser (in Chrome this runs on Google's servers). This app stores nothing you say. It records what is said and never diagnoses, triages or suggests medicine. Check every detail before you hand the paper over.</p>
   </footer>
 </body>
 </html>

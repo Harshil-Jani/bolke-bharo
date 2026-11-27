@@ -1,7 +1,7 @@
 {
   "name": "bolke-bharo",
   "version": "1.0.0",
-  "description": "Speak in Hindi, English or Hinglish and an Indian bank deposit or withdrawal slip fills itself.",
+  "description": "Speak in Hindi, English or Hinglish and a hospital OPD card or a bank slip fills itself.",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -13,7 +13,8 @@
     "test": "node --test test/",
     "screenshots": "node scripts/screenshot.mjs",
     "deploy": "wrangler deploy",
-    "preview": "wrangler dev"
+    "preview": "wrangler dev",
+    "voice-check": "node scripts/voice-flow.mjs"
   },
   "devDependencies": {
     "playwright": "^1.65.1",

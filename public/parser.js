@@ -554,3 +554,6 @@ export function amountInWords(amount, lang = 'en') {
 export function spellDigits(s) {
   return String(s || '').split('').join(' ');
 }
+
+// Shared with the OPD parser (opd.js).
+export { parseDigitsAt, isDeva, devKey, titleCase, todayStr, exactKey, isDigits };

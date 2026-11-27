@@ -25,8 +25,18 @@ function executablePath() {
   return undefined;
 }
 
-const SENTENCE = 'pachas hazaar jama karna hai, account number 1 2 3 4 5 6 7 8 9 0, naam Ramesh Kumar, mobile 9876543210';
-const CORRECTION = 'amount galat hai, saath hazaar';
+// What Chrome's hi-IN recogniser writes for the demo sentence (Devanagari).
+const OPD = 'मेरा नाम कमला देवी है, उम्र बासठ साल, तीन दिन से बुखार है और सिर में दर्द, शुगर की दवाई लेती हूं, मोबाइल 9876543210';
+const BANK = 'pachas hazaar jama karna hai, account number 1 2 3 4 5 6 7 8 9 0, naam Ramesh Kumar, mobile 9876543210';
+const BANK_FIX = 'amount galat hai, saath hazaar';
+
+async function say(page, text) {
+  await page.fill('#type-input', text);
+  await page.click('#type-form button[type=submit]');
+}
+function expect(got, want, what) {
+  if (got !== want) throw new Error(`${what}: got "${got}", want "${want}"`);
+}
 
 const browser = await chromium.launch({ headless: true, executablePath: executablePath() });
 try {
@@ -36,24 +46,36 @@ try {
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: join(OUT, `main-${name}.png`) });
 
-    await page.fill('#type-input', SENTENCE);
-    await page.click('#type-form button[type=submit]');
-    await page.fill('#type-input', CORRECTION);
-    await page.click('#type-form button[type=submit]');
-    const amount = await page.inputValue('#f-amount');
-    const account = await page.inputValue('#f-account');
-    if (amount !== '60,000' || account !== '1234567890') throw new Error(`unexpected fill: ${amount} ${account}`);
+    // Hero form: OPD card.
+    await say(page, OPD);
+    expect(await page.inputValue('#f-name'), 'कमला देवी', 'OPD name');
+    expect(await page.inputValue('#f-age'), '62', 'OPD age');
+    expect(await page.inputValue('#f-symptoms'), 'fever, headache', 'OPD symptoms');
     await page.waitForTimeout(1500); // let the field highlight animation finish
-    await page.screenshot({ path: join(OUT, `filled-${name}.png`), fullPage: true });
-
+    await page.screenshot({ path: join(OUT, `opd-filled-${name}.png`), fullPage: true });
     await page.click('#confirm');
-    await page.waitForSelector('#slip-section:not([hidden])');
+    await page.waitForSelector('#out-section:not([hidden])');
+    await page.locator('#slip').screenshot({ path: join(OUT, `opd-card-${name}.png`) });
+    if (name === '1440') {
+      await page.emulateMedia({ media: 'print' });
+      await page.screenshot({ path: join(OUT, 'opd-print-preview.png'), fullPage: true });
+      await page.emulateMedia({ media: 'screen' });
+    }
+
+    // Second form: bank slip, with a spoken correction.
+    await page.click('input[name=formType][value=bank]', { force: true });
+    await say(page, BANK);
+    await say(page, BANK_FIX);
+    expect(await page.inputValue('#f-amount'), '60,000', 'bank amount');
+    expect(await page.inputValue('#f-account'), '1234567890', 'bank account');
+    await page.waitForTimeout(1500);
+    await page.screenshot({ path: join(OUT, `filled-${name}.png`), fullPage: true });
+    await page.click('#confirm');
+    await page.waitForSelector('#out-section:not([hidden])');
     await page.locator('#slip').screenshot({ path: join(OUT, `slip-${name}.png`) });
     if (name === '1440') {
-      // What the printer gets: only the slip, no app chrome.
       await page.emulateMedia({ media: 'print' });
       await page.screenshot({ path: join(OUT, 'print-preview.png'), fullPage: true });
-      await page.emulateMedia({ media: 'screen' });
     }
     await page.close();
     console.log(`saved ${name}px screenshots`);
