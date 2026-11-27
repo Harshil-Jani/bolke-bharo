@@ -448,7 +448,9 @@ export function complaintWords(text) {
   });
   return clusters.map((c) => {
     let end = c.end;
-    while (end + 1 < raw.length && inExact(TAIL, tokenize(raw[end + 1])[0] || '')) end++;
+    // Keep "nahi hai" after a symptom: "khansi nahi hai" cut to "khansi" would read as a cough.
+    const tail = (w) => { const t = tokenize(w)[0] || ''; return inExact(TAIL, t) || inExact(NEG, t); };
+    while (end + 1 < raw.length && tail(raw[end + 1])) end++;
     return raw.slice(c.start, end + 1).join(' ').replace(/[,.;।|]+$/, '');
   }).filter(Boolean).join(' ... ');
 }

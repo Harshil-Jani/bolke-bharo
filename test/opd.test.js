@@ -178,6 +178,21 @@ describe('OPD details', () => {
   });
 });
 
+describe('the patient\'s own words keep "nahi"', () => {
+  test('Devanagari: ... खांसी नहीं है', () => {
+    const r = f('मेरा नाम कमला देवी है, उम्र बासठ साल, तीन दिन से बुखार है और सिर में दर्द, शुगर की दवाई लेती हूं, खांसी नहीं है');
+    assert.equal(r.complaint.value, 'तीन दिन से बुखार है और सिर में दर्द ... खांसी नहीं है');
+    assert.equal(r.symptoms.value.find((s) => s.id === 'cough').negated, true);
+  });
+  test('romanised: ... khansi nahi hai', () => {
+    const r = f('mera naam Kamla Devi hai, umar baasath saal, teen din se bukhar hai aur sar mein dard, sugar ki dawai leti hun, khansi nahi hai');
+    assert.equal(r.complaint.value, 'teen din se bukhar hai aur sar mein dard ... khansi nahi hai');
+  });
+  test('"bukhar nahin" with nothing after it keeps the nahin', () => {
+    assert.equal(complaintWords('do din se khansi hai, bukhar nahin'), 'do din se khansi hai, bukhar nahin');
+  });
+});
+
 describe('Devanagari names in English letters for the doctor', () => {
   const cases = [['कमला देवी', 'Kamla Devi'], ['रमेश कुमार', 'Ramesh Kumar'], ['सुनीता', 'Sunita'], ['रामपुर', 'Rampur'],
     ['मोहन लाल', 'Mohan Lal'], ['अंजलि', 'Anjali'], ['कमल', 'Kamal'], ['Ramesh', 'Ramesh']];
