@@ -1,0 +1,18 @@
+{
+ "title": {
+  "kicker": "Scaler x Wispr Flow hackathon, Round 2",
+  "name": "Bolke Bharo",
+  "hi": "बोलके भरो",
+  "line": "Say it, and the form fills itself"
+ },
+ "end": {
+  "heading": "Bolke Bharo · बोलके भरो",
+  "lines": ["No AI key. No cost per use.", "docker compose up", "bolke-bharo.harshiljani2002.workers.dev"]
+ },
+ "captions": {
+  "kamla": "Kamla Devi, 62 (illustrative). Her son holds the phone.",
+  "voice": "Kamla's voice is TTS<small>Fed to the app as the text Chrome would write, timed to the voice. A headless recording has no microphone.</small>",
+  "voice_n": "Narrator speaking to the app, voiced with TTS<small>Fed to the app as text, timed to the voice. A headless recording has no microphone.</small>",
+  "readback": "The app speaks<small>Lines come from the app's code. Browser speech is not captured headless, so they are re-voiced with a system TTS voice.</small>"
+ }
+}

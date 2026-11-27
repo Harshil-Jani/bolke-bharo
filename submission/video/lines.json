@@ -1,0 +1,72 @@
+{
+ "N1": {
+  "who": "narrator",
+  "text": "At a hospital OPD, a patient who cannot read the form says what is wrong out loud, and someone else types it. Bolke Bharo lets her say it to a phone instead."
+ },
+ "N2": {
+  "who": "narrator",
+  "text": "Kamla Devi is sixty-two. Her son holds the phone. She only has to speak."
+ },
+ "K1": {
+  "who": "kamla",
+  "lang": "hi",
+  "text": "मेरा नाम कमला देवी है, उम्र बासठ साल, तीन दिन से बुखार है और सिर में दर्द, शुगर की दवाई लेती हूं, खांसी नहीं है"
+ },
+ "N3": {
+  "who": "narrator",
+  "text": "One sentence, the way she would tell a person. Name, age, symptoms, since when, and her sugar medicine are filled."
+ },
+ "A1": {
+  "who": "app",
+  "lang": "hi",
+  "screen": "ओपीडी पर्ची। नाम, कमला देवी। उम्र, 62 साल। महिला। तकलीफ, बुखार, सिर में दर्द, 3 दिन से। पहले से, शुगर, दवाई चल रही है।",
+  "text": "ओपीडी पर्ची। नाम, कमला देवी। उम्र, बासठ साल। महिला। तकलीफ, बुखार, सिर में दर्द, तीन दिन से। पहले से, शुगर, दवाई चल रही है।"
+ },
+ "A2": {
+  "who": "app",
+  "lang": "hi",
+  "text": "क्या खांसी है? हाँ या नहीं बताइए।"
+ },
+ "K2": {
+  "who": "kamla",
+  "lang": "hi",
+  "text": "नहीं"
+ },
+ "A3": {
+  "who": "app",
+  "lang": "hi",
+  "text": "क्या सब सही है? हाँ या नहीं बताइए।"
+ },
+ "K3": {
+  "who": "kamla",
+  "lang": "hi",
+  "text": "हाँ"
+ },
+ "N4": {
+  "who": "narrator",
+  "text": "It read everything back, and where it was not sure, it asked her. She never had to read a word."
+ },
+ "N5": {
+  "who": "narrator",
+  "text": "The doctor gets an English card, with her own words right beside it. It does not diagnose, triage or suggest any medicine. It only records what she said."
+ },
+ "B1": {
+  "who": "narrator_hi",
+  "lang": "hi",
+  "text": "पचास हज़ार जमा करना है, खाता नंबर एक दो तीन चार पांच छह सात आठ नौ शून्य, नाम रमेश कुमार"
+ },
+ "N6": {
+  "who": "narrator",
+  "text": "The same engine fills a bank slip. Any paper form is just a new config.",
+  "seed": 5
+ },
+ "N7": {
+  "who": "narrator",
+  "text": "There is no AI key here. Speech to text is built into Chrome, and the understanding is our own rules, so it costs nothing per use. Anyone can run it with docker compose up."
+ },
+ "N8": {
+  "who": "narrator_hi",
+  "lang": "hi",
+  "text": "बोलके भरो। बोलो, और फ़ॉर्म भर गया।"
+ }
+}
